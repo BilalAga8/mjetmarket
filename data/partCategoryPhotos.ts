@@ -25,4 +25,5 @@ export const categoryPhotos: Record<string, CategoryPhoto> = {
   "llambat": {"src": "/parts/llambat.webp", "title": "Bosch H7", "author": "Beemwej", "license": "CC BY 3.0", "source": "https://commons.wikimedia.org/wiki/File:Bosch_H7.JPG"},
   "pasqyrat": {"src": "/parts/pasqyrat.webp", "title": "Car side mirror sunset", "author": "J RAWLS", "license": "CC BY 2.0", "source": "https://commons.wikimedia.org/wiki/File:Car_side_mirror_sunset.jpg"},
   "goma": {"src": "/parts/goma.webp", "title": "Tyres 2", "author": "ProjectManhattan", "license": "CC BY-SA 3.0", "source": "https://commons.wikimedia.org/wiki/File:Tyres_2.jpg"},
+  "pompe-uji": {"src": "/parts/pompe-uji.webp", "title": "Automotive coolant pump 6C1Q-8K500-AF-3355", "author": "Raimond Spekking", "license": "CC BY-SA 4.0", "source": "https://commons.wikimedia.org/wiki/File:Automotive_coolant_pump_6C1Q-8K500-AF-3355.jpg"},
 };
