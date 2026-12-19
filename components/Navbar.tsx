@@ -83,7 +83,7 @@ export default function Navbar() {
           </button>
 
           <Link
-            href={user ? "/profili/shto-mjet" : "/login"}
+            href={user ? "/profili/shto-mjet" : "/shto-mjet"}
             className="hidden sm:block bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors duration-200"
           >
             {t.nav.addListing}
@@ -235,7 +235,7 @@ export default function Navbar() {
             </Link>
           )}
           <Link
-            href={user ? "/profili/shto-mjet" : "/login"}
+            href={user ? "/profili/shto-mjet" : "/shto-mjet"}
             onClick={() => setOpen(false)}
             className="w-full bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors text-center"
           >

@@ -236,7 +236,7 @@ export default async function BlogPostPage({ params }: Props) {
           <Link href="/kerko" className="bg-green-500 hover:bg-green-600 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors">
             Kërko Makina
           </Link>
-          <Link href="/profili/shto-mjet" className="bg-white border border-gray-200 hover:border-green-400 text-gray-700 text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors">
+          <Link href="/shto-mjet" className="bg-white border border-gray-200 hover:border-green-400 text-gray-700 text-xs font-semibold px-5 py-2.5 rounded-xl transition-colors">
             Shto Njoftim
           </Link>
         </div>
