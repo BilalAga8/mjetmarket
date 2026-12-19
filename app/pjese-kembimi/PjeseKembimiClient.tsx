@@ -371,78 +371,79 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                     </button>
                   </div>
                 ) : (
-                  <div className="flex flex-col divide-y divide-gray-200">
-                    {filteredProducts.map((p) => (
-                      <div key={p.id} className="flex gap-5 sm:gap-8 py-5 first:pt-0">
-                        {/* Foto */}
-                        <div className="w-28 h-28 sm:w-40 sm:h-40 shrink-0 bg-gray-50 border border-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
-                          {p.photo_key && p.photo_key.startsWith("http") ? (
-                            <img src={p.photo_key} alt={p.name} className="w-full h-full object-cover" />
-                          ) : getCategoryPhoto(p.category, categories) ? (
-                            <img src={getCategoryPhoto(p.category, categories)!} alt={p.category} loading="lazy" className="w-full h-full object-cover" />
-                          ) : (
-                            <span className="text-4xl sm:text-5xl opacity-40">{getCategoryIcon(p.category, categories)}</span>
-                          )}
-                        </div>
-
-                        {/* Info */}
-                        <div className="flex-1 min-w-0 flex flex-col justify-between">
-                          <div>
-                            <p className="text-base sm:text-lg font-bold text-gray-900 leading-snug mb-1">{p.name}</p>
-                            <div className="flex items-center gap-2 mb-2 flex-wrap">
-                              <span className={`text-xs px-2 py-0.5 rounded border font-semibold ${qualityColors[p.quality]}`}>
-                                {qualityLabels[p.quality]}
+                  <>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                    {filteredProducts.map((p) => {
+                      const photo = p.photo_key && p.photo_key.startsWith("http")
+                        ? p.photo_key
+                        : getCategoryPhoto(p.category, categories);
+                      return (
+                        <div key={p.id} className="group bg-white border border-gray-200 rounded-xl overflow-hidden flex flex-col hover:shadow-lg hover:border-green-300 transition-all">
+                          {/* Foto */}
+                          <div className="relative aspect-square bg-gray-50 flex items-center justify-center overflow-hidden">
+                            {photo ? (
+                              <img src={photo} alt={p.name} loading="lazy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            ) : (
+                              <span className="text-5xl opacity-40">{getCategoryIcon(p.category, categories)}</span>
+                            )}
+                            <span className={`absolute top-2 left-2 text-[11px] px-1.5 py-0.5 rounded border font-bold bg-white/90 ${qualityColors[p.quality]}`}>
+                              {qualityLabels[p.quality]}
+                            </span>
+                            {vinConfirmed && (
+                              <span className="absolute top-2 right-2 text-[11px] bg-green-600 text-white font-bold px-1.5 py-0.5 rounded">
+                                ✓ Përshtatet
                               </span>
-                              {vinConfirmed && (
-                                <span className="text-xs bg-green-50 border border-green-200 text-green-700 font-semibold px-2 py-0.5 rounded">
-                                  ✓ Përshtatet
-                                </span>
-                              )}
-                            </div>
-                            {p.oem_code && <p className="text-sm text-gray-400 font-mono mb-1">Kodi OEM: {p.oem_code}</p>}
+                            )}
+                          </div>
+
+                          {/* Info */}
+                          <div className="p-3 flex-1 flex flex-col">
+                            <p className="text-sm font-semibold text-gray-900 leading-snug line-clamp-2 min-h-[2.5rem]">{p.name}</p>
+                            {p.oem_code && (
+                              <p className="text-[11px] text-gray-400 font-mono mt-1 truncate" title={p.oem_code}>OEM: {p.oem_code}</p>
+                            )}
                             {p.compatible_makes.length > 0 && (
-                              <p className="text-sm text-gray-500 mb-1">
-                                Për: {p.compatible_makes.slice(0, 4).join(", ")}
-                                {p.compatible_makes.length > 4 && ` +${p.compatible_makes.length - 4}`}
+                              <p className="text-xs text-gray-500 mt-0.5 truncate" title={p.compatible_makes.join(", ")}>
+                                {p.compatible_makes.join(", ")}
                               </p>
                             )}
                             {(p.year_from || p.year_to) && (
-                              <p className="text-sm text-gray-400">Vitet: {p.year_from ?? "?"} – {p.year_to ?? "sot"}</p>
+                              <p className="text-[11px] text-gray-400 mt-0.5">{p.year_from ?? "?"} – {p.year_to ?? "sot"}</p>
                             )}
-                          </div>
-                          <div className="flex items-end justify-between mt-3 gap-3">
-                            <div>
+
+                            <div className="mt-auto pt-2">
                               {(p.price_from || p.price_to) ? (
-                                <p className="text-xl sm:text-2xl font-extrabold text-gray-900">
+                                <p className="text-lg font-extrabold text-gray-900">
                                   {p.price_from && p.price_to ? `${p.price_from} – ${p.price_to}€` : `${p.price_from ?? p.price_to}€`}
                                 </p>
                               ) : (
-                                <p className="text-sm text-gray-400">Çmim me kërkesë</p>
+                                <p className="text-sm font-semibold text-gray-500">Çmim me kërkesë</p>
                               )}
-                              {p.shops_count > 0 && <p className="text-sm text-gray-400 mt-0.5">{p.shops_count} dyqane ofertojnë</p>}
+                              {p.shops_count > 0 && <p className="text-[11px] text-gray-400">{p.shops_count} dyqane ofertojnë</p>}
+                              <button
+                                onClick={() => setBuyNowProduct({
+                                  id: p.id, name: p.name,
+                                  price_from: p.price_from, price_to: p.price_to,
+                                  oem_code: p.oem_code, quality: p.quality,
+                                })}
+                                className="w-full mt-2 bg-green-600 text-white text-xs sm:text-sm font-bold py-2 rounded-lg hover:bg-green-700 transition-colors">
+                                Buy Now
+                              </button>
                             </div>
-                            <button
-                              onClick={() => setBuyNowProduct({
-                                id: p.id, name: p.name,
-                                price_from: p.price_from, price_to: p.price_to,
-                                oem_code: p.oem_code, quality: p.quality,
-                              })}
-                              className="bg-green-600 text-white text-sm font-bold px-6 py-2.5 rounded-full shrink-0 hover:bg-green-700 transition-colors">
-                              Buy Now
-                            </button>
                           </div>
                         </div>
-                      </div>
-                    ))}
-
-                    <div className="py-5 flex items-center justify-between">
-                      <p className="text-sm text-gray-400">Nuk gjen pjesën që kërkon?</p>
-                      <button onClick={() => openForm("")}
-                        className="border border-green-600 text-green-600 text-sm font-bold px-5 py-2 rounded-full">
-                        Kërko manualisht
-                      </button>
-                    </div>
+                      );
+                    })}
                   </div>
+
+                  <div className="mt-6 py-4 px-4 bg-white border border-gray-200 rounded-xl flex items-center justify-between gap-3">
+                    <p className="text-sm text-gray-500">Nuk gjen pjesën që kërkon?</p>
+                    <button onClick={() => openForm("")}
+                      className="border border-green-600 text-green-600 text-sm font-bold px-5 py-2 rounded-full shrink-0">
+                      Kërko manualisht
+                    </button>
+                  </div>
+                  </>
                 )}
 
                 <p className="text-xs text-gray-400 mt-6 text-center">Produktet po shtohen vazhdimisht</p>
