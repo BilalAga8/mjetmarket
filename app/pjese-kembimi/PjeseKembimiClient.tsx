@@ -8,6 +8,7 @@ import type { PartCategory } from "../../data/partCategories";
 import PartRequestForm from "../../components/PartRequestForm";
 import BuyNowModal from "../../components/BuyNowModal";
 import { MAKES } from "../../data/makes";
+import { categoryPhotos } from "../../data/partCategoryPhotos";
 
 
 type Quality = "oem" | "ekuivalente" | "ekonomike";
@@ -47,6 +48,11 @@ const qualityLabels: Record<Quality, string> = {
 
 function getCategoryIcon(category: string, categories: PartCategory[]): string {
   return categories.find((c) => c.name === category)?.icon ?? "⚙️";
+}
+
+function getCategoryPhoto(category: string, categories: PartCategory[]): string | null {
+  const id = categories.find((c) => c.name === category)?.id;
+  return id ? categoryPhotos[id]?.src ?? null : null;
 }
 
 export default function PjeseKembimiClient({ categories, products = [], initialCategory = "", initialQuality = "" }: Props) {
@@ -372,6 +378,8 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                         <div className="w-28 h-28 sm:w-40 sm:h-40 shrink-0 bg-gray-50 border border-gray-100 rounded-xl overflow-hidden flex items-center justify-center">
                           {p.photo_key && p.photo_key.startsWith("http") ? (
                             <img src={p.photo_key} alt={p.name} className="w-full h-full object-cover" />
+                          ) : getCategoryPhoto(p.category, categories) ? (
+                            <img src={getCategoryPhoto(p.category, categories)!} alt={p.category} loading="lazy" className="w-full h-full object-cover" />
                           ) : (
                             <span className="text-4xl sm:text-5xl opacity-40">{getCategoryIcon(p.category, categories)}</span>
                           )}
@@ -465,8 +473,12 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                 {filteredCategories.map((cat) => (
                   <div key={cat.id} className="bg-white flex items-center gap-4 py-3.5 px-1 first:pt-0">
                     {/* Ikona */}
-                    <div className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center">
-                      <span className="text-2xl sm:text-3xl">{cat.icon}</span>
+                    <div className="w-12 h-12 sm:w-16 sm:h-16 shrink-0 bg-gray-50 border border-gray-100 rounded-xl flex items-center justify-center overflow-hidden">
+                      {categoryPhotos[cat.id] ? (
+                        <img src={categoryPhotos[cat.id].src} alt={cat.name} loading="lazy" className="w-full h-full object-cover" />
+                      ) : (
+                        <span className="text-2xl sm:text-3xl">{cat.icon}</span>
+                      )}
                     </div>
                     {/* Info */}
                     <div className="flex-1 min-w-0">
@@ -497,6 +509,26 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
           </button>
         </div>
       </div>
+
+      {/* Burimet e fotove (kërkohet nga licencat CC) */}
+      {Object.keys(categoryPhotos).length > 0 && (
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+          <details className="text-xs text-gray-400">
+            <summary className="cursor-pointer hover:text-gray-600">Burimet e fotove të kategorive</summary>
+            <ul className="mt-2 space-y-1">
+              {categories.filter((c) => categoryPhotos[c.id]).map((c) => {
+                const ph = categoryPhotos[c.id];
+                return (
+                  <li key={c.id}>
+                    {c.name}: <a href={ph.source} target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">{ph.title}</a>
+                    {ph.author && <> nga {ph.author}</>}, {ph.license}, Wikimedia Commons
+                  </li>
+                );
+              })}
+            </ul>
+          </details>
+        </div>
+      )}
 
       {/* Buy Now Modal */}
       {buyNowProduct && (
