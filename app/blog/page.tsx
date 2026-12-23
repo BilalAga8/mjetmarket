@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Blog — Këshilla Makine & Auto Tips",
   description:
     "Këshilla për blerjen dhe shitjen e makinave, mirëmbajtjen e mjetit dhe gjithçka rreth tregut auto shqiptar.",
+  alternates: { canonical: "https://www.mjetmarket.com/blog" },
 };
 
 function formatDate(iso: string) {

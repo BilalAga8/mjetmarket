@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: "Kërko Makina",
   description: "Kërko dhe filtro mijëra makina të përdorura dhe të reja në Shqipëri. BMW, Mercedes, Audi, Toyota dhe shumë të tjera.",
   keywords: ["kërko makina shqiperi", "makina te perdorura", "auto okazion", "makina te lira shqiperi", "blej makine shqiperi"],
+  alternates: { canonical: "https://www.mjetmarket.com/kerko" },
 };
 
 export default async function KerkoPage({
