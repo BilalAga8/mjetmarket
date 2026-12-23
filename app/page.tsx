@@ -1,13 +1,19 @@
+import type { Metadata } from "next";
 import CarBrowser from "../components/CarBrowser";
 import { supabase } from "../lib/supabase";
 import type { Vehicle } from "../data/vehicles";
 
 export const revalidate = 0;
 
+export const metadata: Metadata = {
+  alternates: { canonical: "https://www.mjetmarket.com" },
+};
+
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "MjetMarket",
+  alternateName: ["Mjet Market", "mjetmarket.com"],
   url: "https://www.mjetmarket.com",
   description: "Platforma kryesore për blerjen dhe shitjen e makinave në Shqipëri.",
   inLanguage: "sq",
@@ -22,6 +28,7 @@ const organizationJsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
   name: "MjetMarket",
+  alternateName: ["Mjet Market", "mjetmarket.com"],
   url: "https://www.mjetmarket.com",
   logo: "https://www.mjetmarket.com/icon.svg",
   description: "Platforma kryesore për blerjen dhe shitjen e makinave në Shqipëri.",
