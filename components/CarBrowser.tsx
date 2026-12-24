@@ -9,6 +9,7 @@ import CarCard from "./CarCard";
 
 import BannerSlideshow from "./BannerSlideshow";
 import FeaturedCar from "./FeaturedCar";
+import NewestStrip from "./NewestStrip";
 import NewsletterSection from "./NewsletterSection";
 
 export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; readonly shops: Shop[] }) {
@@ -129,6 +130,8 @@ export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; 
             </div>
           )}
         </div>
+
+        <NewestStrip cars={cars.slice(0, 10)} />
       </section>
 
       {shops.length > 0 && <BannerSlideshow shops={shops} />}
