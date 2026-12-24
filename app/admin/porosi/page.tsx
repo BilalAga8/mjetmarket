@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useTransition } from "react";
 import { createClient } from "@/lib/supabase-browser";
+import { formatPrice } from "@/lib/price";
 
 const supabase = createClient();
 
@@ -18,6 +19,8 @@ type Order = {
   full_name: string;
   phone: string;
   notes: string | null;
+  currency?: string | null;
+  delivery_address?: string | null;
   status: Status;
   created_at: string;
 };
@@ -28,16 +31,9 @@ const statusCfg: Record<Status, { label: string; cls: string }> = {
   anuluar:     { label: "Anuluar",     cls: "bg-red-500/15 text-red-400" },
 };
 
-function priceLabel(from: number | null, to: number | null) {
-  if (from && to) return `${from} – ${to}€`;
-  if (from) return `${from}€`;
-  if (to) return `${to}€`;
-  return "Çmim me kërkesë";
-}
-
 function whatsappUrl(phone: string, order: Order) {
   const vehicle = [order.vehicle_year, order.vehicle_make, order.vehicle_model].filter(Boolean).join(" ");
-  const price = priceLabel(order.product_price_from, order.product_price_to);
+  const price = formatPrice(order.product_price_from, order.product_price_to, order.currency);
   const msg = `Përshëndetje ${order.full_name}! 👋\n\nKemi konfirmuar porosinë tuaj për:\n🔧 *${order.product_name}*\n💰 Çmimi: ${price}${vehicle ? `\n🚗 Mjeti: ${vehicle}` : ""}\n\nDo ju kontaktojmë së shpejti me detajet e dërgimit. Faleminderit!`;
   const clean = phone.replace(/\s/g, "");
   return `https://wa.me/${clean.startsWith("+") ? clean.slice(1) : clean}?text=${encodeURIComponent(msg)}`;
@@ -115,7 +111,7 @@ export default function AdminPorosi() {
                   </div>
 
                   <p className="text-green-400 font-bold text-base mb-2">
-                    {priceLabel(order.product_price_from, order.product_price_to)}
+                    {formatPrice(order.product_price_from, order.product_price_to, order.currency)}
                   </p>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1 text-xs text-gray-400">
@@ -123,6 +119,9 @@ export default function AdminPorosi() {
                     <span>📱 <span className="text-gray-200 font-mono">{order.phone}</span></span>
                     {(order.vehicle_make || order.vehicle_model) && (
                       <span>🚗 <span className="text-gray-200">{[order.vehicle_year, order.vehicle_make, order.vehicle_model].filter(Boolean).join(" ")}</span></span>
+                    )}
+                    {order.delivery_address && (
+                      <span>📍 <span className="text-gray-200">{order.delivery_address}</span></span>
                     )}
                     <span>🕐 <span className="text-gray-200">{new Date(order.created_at).toLocaleString("sq-AL")}</span></span>
                   </div>

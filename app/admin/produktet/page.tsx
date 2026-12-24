@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { createClient } from "@/lib/supabase-browser";
 import { partCategories } from "@/data/partCategories";
+import { formatPrice } from "@/lib/price";
 import { MAKES } from "@/data/makes";
 
 const supabase = createClient();
@@ -23,6 +24,7 @@ type Product = {
   price_from: number | null;
   price_to: number | null;
   shops_count: number;
+  currency?: string | null;
   is_active: boolean;
 };
 
@@ -37,7 +39,7 @@ const emptyForm = {
   quality: "oem" as Quality, photo_key: "",
   compatible_makes: [] as string[], compatible_models: [] as string[],
   year_from: "", year_to: "", price_from: "", price_to: "",
-  shops_count: "1", is_active: true,
+  shops_count: "1", currency: "ALL", is_active: true,
 };
 
 function TagInput({ values, onChange, placeholder, suggestions }: {
@@ -123,7 +125,8 @@ function ProductForm({ initial, onSave, onCancel, pending }: {
       year_to:            form.year_to   ? parseInt(form.year_to)   : null,
       price_from:         form.price_from ? parseFloat(form.price_from) : null,
       price_to:           form.price_to   ? parseFloat(form.price_to)   : null,
-      shops_count:        parseInt(form.shops_count) || 1,
+      shops_count:        parseInt(form.shops_count) || 0,
+      currency:           form.currency,
       is_active:          form.is_active,
     });
   }
@@ -265,15 +268,22 @@ function ProductForm({ initial, onSave, onCancel, pending }: {
       </div>
       <div className="grid grid-cols-2 gap-3 md:col-span-1">
         <div>
-          <label className={labelCls}>Çmimi nga (€)</label>
+          <label className={labelCls}>Çmimi nga</label>
           <input type="number" step="0.01" value={form.price_from} onChange={(e) => setForm(p => ({ ...p, price_from: e.target.value }))}
             placeholder="12.00" className={inputCls} />
         </div>
         <div>
-          <label className={labelCls}>Çmimi deri (€)</label>
+          <label className={labelCls}>Çmimi deri</label>
           <input type="number" step="0.01" value={form.price_to} onChange={(e) => setForm(p => ({ ...p, price_to: e.target.value }))}
             placeholder="28.00" className={inputCls} />
         </div>
+      </div>
+      <div>
+        <label className={labelCls}>Monedha</label>
+        <select value={form.currency} onChange={(e) => setForm(p => ({ ...p, currency: e.target.value }))} className={inputCls}>
+          <option value="ALL">Lekë</option>
+          <option value="EUR">Euro (€)</option>
+        </select>
       </div>
       <div>
         <label className={labelCls}>Dyqane që ofertojnë</label>
@@ -384,7 +394,7 @@ export default function AdminProduktet() {
                     compatible_makes: p.compatible_makes, compatible_models: p.compatible_models,
                     year_from: p.year_from?.toString() ?? "", year_to: p.year_to?.toString() ?? "",
                     price_from: p.price_from?.toString() ?? "", price_to: p.price_to?.toString() ?? "",
-                    shops_count: p.shops_count.toString(), is_active: p.is_active,
+                    shops_count: p.shops_count.toString(), currency: p.currency ?? "EUR", is_active: p.is_active,
                   }}
                   onSave={(d) => handleUpdate(p.id, d as Omit<Product, "id">)}
                   onCancel={() => setEditId(null)}
@@ -395,7 +405,7 @@ export default function AdminProduktet() {
               <div className="flex items-center gap-4 p-4">
                 {/* Thumbnail */}
                 <div className="w-10 h-10 rounded-xl bg-gray-800 flex items-center justify-center shrink-0 overflow-hidden">
-                  {p.photo_key && p.photo_key.startsWith("http")
+                  {p.photo_key && /^(https?:|\/)/.test(p.photo_key)
                     ? <img src={p.photo_key} alt="" className="w-full h-full object-cover" />
                     : <span className="text-xl">{partCategories.find(c => c.name === p.category)?.icon ?? "⚙️"}</span>
                   }
@@ -414,7 +424,7 @@ export default function AdminProduktet() {
                   <p className="text-xs text-gray-500">
                     {p.compatible_makes.length > 0 ? p.compatible_makes.join(", ") : "Të gjitha markat"}
                     {(p.year_from || p.year_to) && ` · ${p.year_from ?? ""}–${p.year_to ?? ""}`}
-                    {(p.price_from || p.price_to) && ` · ${p.price_from ?? "?"} – ${p.price_to ?? "?"}€`}
+                    {(p.price_from || p.price_to) && ` · ${formatPrice(p.price_from, p.price_to, p.currency)}`}
                     {` · ${p.shops_count} dyqane`}
                   </p>
                 </div>
