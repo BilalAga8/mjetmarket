@@ -24,6 +24,7 @@ export type Vehicle = {
   features: string[];
   tireCondition?: number;
   city?: string;
+  created_at?: string;
 };
 
 export const categoryIcons: Record<Category, string> = {

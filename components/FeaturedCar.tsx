@@ -2,36 +2,42 @@ import Link from "next/link";
 import Image from "next/image";
 import { Vehicle } from "../data/vehicles";
 
-export default function FeaturedCar({ car }: { car: Vehicle }) {
+export default function FeaturedCar({ cars }: { readonly cars: Vehicle[] }) {
+  if (cars.length === 0) return null;
+  const hasNew = cars.some((c) => !c.featured);
+
   return (
     <div className="px-4 sm:px-14 pt-10 pb-4">
       <div className="flex items-center gap-3 mb-4">
         <span className="text-yellow-500 text-lg">⭐</span>
-        <h2 className="text-xl font-bold text-gray-900">Makina e Javës</h2>
+        <h2 className="text-xl font-bold text-gray-900">{hasNew ? "Makinat e reja" : "Makina e Javës"}</h2>
         <span className="h-px flex-1 bg-gray-200" />
         <span className="text-xs text-yellow-600 font-semibold bg-yellow-50 border border-yellow-200 px-3 py-1 rounded-full">
-          Featured
+          {hasNew ? "Të fundit" : "Featured"}
         </span>
       </div>
 
+      <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2">
+      {cars.map((car) => (
       <Link
-        href={`/makina/${(car as { slug?: string }).slug ?? car.id}`}
-        className="group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl border-2 border-yellow-400 shadow-lg hover:shadow-xl transition-all duration-300 bg-white"
+        key={car.id}
+        href={`/makina/${car.slug ?? car.id}`}
+        className={`${cars.length > 1 ? "w-[92%]" : "w-full"} shrink-0 snap-start group relative flex flex-col sm:flex-row overflow-hidden rounded-2xl border-2 border-yellow-400 shadow-lg hover:shadow-xl transition-all duration-300 bg-white`}
       >
         {/* Badge */}
         <div className="absolute top-4 left-4 z-10 flex items-center gap-1.5 bg-yellow-400 text-yellow-900 text-xs font-extrabold px-3 py-1.5 rounded-full shadow">
-          ⭐ Makina e Javës
+          {car.featured ? "⭐ Makina e Javës" : "🆕 E re"}
         </div>
 
         {/* Foto */}
         <div className="relative sm:w-1/2 h-56 sm:h-72 overflow-hidden shrink-0 sm:self-center sm:rounded-xl sm:m-3">
-          <Image
+          {car.image && <Image
             src={car.image}
             alt={`${car.brand} ${car.model}`}
             fill
             sizes="(max-width: 640px) 100vw, 50vw"
             className="object-cover group-hover:scale-105 transition-transform duration-500"
-          />
+          />}
         </div>
 
         {/* Info */}
@@ -69,6 +75,8 @@ export default function FeaturedCar({ car }: { car: Vehicle }) {
           </div>
         </div>
       </Link>
+      ))}
+      </div>
     </div>
   );
 }
