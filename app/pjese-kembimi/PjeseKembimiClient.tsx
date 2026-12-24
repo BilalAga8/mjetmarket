@@ -7,6 +7,7 @@ import type { PartCategory } from "../../data/partCategories";
 
 import PartRequestForm from "../../components/PartRequestForm";
 import BuyNowModal from "../../components/BuyNowModal";
+import { formatPrice } from "../../lib/price";
 import { MAKES } from "../../data/makes";
 import { categoryPhotos } from "../../data/partCategoryPhotos";
 
@@ -27,6 +28,7 @@ interface Product {
   price_from: number | null;
   price_to: number | null;
   shops_count: number;
+  currency?: string | null;
 }
 
 interface Props {
@@ -68,7 +70,7 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
 
   const [buyNowProduct, setBuyNowProduct] = useState<{
     id: string; name: string; price_from: number | null; price_to: number | null;
-    oem_code: string | null; quality: string;
+    oem_code: string | null; quality: string; currency?: string | null; category?: string;
   } | null>(null);
 
   const [search, setSearch] = useState("");
@@ -374,7 +376,7 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                   <>
                   <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
                     {filteredProducts.map((p) => {
-                      const photo = p.photo_key && p.photo_key.startsWith("http")
+                      const photo = p.photo_key && /^(https?:|\/)/.test(p.photo_key)
                         ? p.photo_key
                         : getCategoryPhoto(p.category, categories);
                       return (
@@ -386,10 +388,15 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                             ) : (
                               <span className="text-5xl opacity-40">{getCategoryIcon(p.category, categories)}</span>
                             )}
-                            <span className={`absolute top-2 left-2 text-[11px] px-1.5 py-0.5 rounded border font-bold bg-white/90 ${qualityColors[p.quality]}`}>
-                              {qualityLabels[p.quality]}
-                            </span>
-                            {vinConfirmed && (
+                            {p.category !== "Aksesore" && (
+                              <span className={`absolute top-2 left-2 text-[11px] px-1.5 py-0.5 rounded border font-bold bg-white/90 ${qualityColors[p.quality]}`}>
+                                {qualityLabels[p.quality]}
+                              </span>
+                            )}
+                            {p.photo_key?.startsWith("/products/") && (
+                              <span className="absolute bottom-2 left-2 text-[10px] px-1.5 py-0.5 rounded bg-white/90 text-gray-500">Ilustrim</span>
+                            )}
+                            {vinConfirmed && p.category !== "Aksesore" && (
                               <span className="absolute top-2 right-2 text-[11px] bg-green-600 text-white font-bold px-1.5 py-0.5 rounded">
                                 ✓ Përshtatet
                               </span>
@@ -414,7 +421,7 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                             <div className="mt-auto pt-2">
                               {(p.price_from || p.price_to) ? (
                                 <p className="text-lg font-extrabold text-gray-900">
-                                  {p.price_from && p.price_to ? `${p.price_from} – ${p.price_to}€` : `${p.price_from ?? p.price_to}€`}
+                                  {formatPrice(p.price_from, p.price_to, p.currency)}
                                 </p>
                               ) : (
                                 <p className="text-sm font-semibold text-gray-500">Çmim me kërkesë</p>
@@ -425,9 +432,10 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                                   id: p.id, name: p.name,
                                   price_from: p.price_from, price_to: p.price_to,
                                   oem_code: p.oem_code, quality: p.quality,
+                                  currency: p.currency, category: p.category,
                                 })}
                                 className="w-full mt-2 bg-green-600 text-white text-xs sm:text-sm font-bold py-2 rounded-lg hover:bg-green-700 transition-colors">
-                                Buy Now
+                                {p.price_from || p.price_to ? "Porosit" : "Kërko çmimin"}
                               </button>
                             </div>
                           </div>

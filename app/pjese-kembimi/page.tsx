@@ -102,7 +102,7 @@ export default async function PjeseKembimiPage({ searchParams }: PageProps) {
           "@type": "AggregateOffer",
           lowPrice: p.price_from ?? p.price_to,
           highPrice: p.price_to ?? p.price_from,
-          priceCurrency: "EUR",
+          priceCurrency: p.currency ?? "EUR",
           offerCount: p.shops_count ?? 1,
           availability: "https://schema.org/InStock",
         } : undefined,

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { createClient } from "../lib/supabase-browser";
+import { formatPrice } from "../lib/price";
 
 const supabase = createClient();
 
@@ -12,6 +13,8 @@ interface Product {
   price_to: number | null;
   oem_code: string | null;
   quality: string;
+  currency?: string | null;
+  category?: string;
 }
 
 interface Props {
@@ -25,19 +28,15 @@ interface Props {
 export default function BuyNowModal({ product, vehicleMake = "", vehicleModel = "", vehicleYear = "", onClose }: Props) {
   const [step, setStep] = useState<"confirm" | "form" | "done">("confirm");
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
     full_name: "",
     phone: "",
+    address: "",
     notes: "",
   });
 
-  const priceLabel = product.price_from && product.price_to
-    ? `${product.price_from} – ${product.price_to}€`
-    : product.price_from
-    ? `${product.price_from}€`
-    : product.price_to
-    ? `${product.price_to}€`
-    : "Çmim me kërkesë";
+  const priceLabel = formatPrice(product.price_from, product.price_to, product.currency);
 
   const qualityLabel: Record<string, string> = {
     oem: "OEM — Origjinal",
@@ -48,7 +47,8 @@ export default function BuyNowModal({ product, vehicleMake = "", vehicleModel = 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setLoading(true);
-    await supabase.from("product_orders").insert([{
+    setError("");
+    const { error: insertError } = await supabase.from("product_orders").insert([{
       product_id:        product.id,
       product_name:      product.name,
       product_price_from: product.price_from,
@@ -60,8 +60,15 @@ export default function BuyNowModal({ product, vehicleMake = "", vehicleModel = 
       phone:     form.phone,
       notes:     form.notes || null,
       status:    "pritje",
+      currency:  product.currency ?? "EUR",
+      delivery_address: form.address,
+      payment_method: "dorezim",
     }]);
     setLoading(false);
+    if (insertError) {
+      setError("Porosia nuk u dërgua. Provo përsëri.");
+      return;
+    }
     setStep("done");
   }
 
@@ -83,8 +90,11 @@ export default function BuyNowModal({ product, vehicleMake = "", vehicleModel = 
               {product.oem_code && (
                 <p className="text-xs text-gray-400 font-mono mb-1">OEM: {product.oem_code}</p>
               )}
-              <p className="text-xs text-gray-500 mb-2">{qualityLabel[product.quality] ?? product.quality}</p>
+              {product.category !== "Aksesore" && (
+                <p className="text-xs text-gray-500 mb-2">{qualityLabel[product.quality] ?? product.quality}</p>
+              )}
               <p className="text-xl font-extrabold text-green-600">{priceLabel}</p>
+              <p className="text-xs text-gray-500 mt-2">💵 Paguan në dorëzim. Koston e dërgesës ta konfirmojmë para nisjes.</p>
             </div>
 
             {(vehicleMake || vehicleModel) && (
@@ -149,6 +159,16 @@ export default function BuyNowModal({ product, vehicleMake = "", vehicleModel = 
                 <p className="text-xs text-gray-400 mt-1">Do ju kontaktojmë në këtë numër.</p>
               </div>
               <div>
+                <label className="block text-xs font-semibold text-gray-700 mb-1">Qyteti dhe adresa *</label>
+                <input
+                  required
+                  value={form.address}
+                  onChange={(e) => setForm(p => ({ ...p, address: e.target.value }))}
+                  placeholder="p.sh. Tiranë, Rruga e Durrësit 12"
+                  className="w-full border border-gray-200 rounded-xl px-3 py-2.5 text-sm focus:outline-none focus:border-green-500 focus:ring-1 focus:ring-green-500"
+                />
+              </div>
+              <div>
                 <label className="block text-xs font-semibold text-gray-700 mb-1">Shënime (opsionale)</label>
                 <textarea
                   value={form.notes}
@@ -159,6 +179,8 @@ export default function BuyNowModal({ product, vehicleMake = "", vehicleModel = 
                 />
               </div>
             </div>
+
+            {error && <p className="mt-4 text-sm text-red-500">{error}</p>}
 
             <button
               type="submit"
