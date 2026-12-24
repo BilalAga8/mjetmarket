@@ -9,7 +9,7 @@ export default function NewestStrip({ cars }: { readonly cars: Vehicle[] }) {
   return (
     <div className="relative z-10 w-full pb-6">
       <div className="px-4 sm:px-14 mb-3 flex items-center justify-between">
-        <h2 className="text-white font-bold text-base sm:text-lg">Të sapo shtuara</h2>
+        <h2 className="text-white font-bold text-base sm:text-lg">Të shtuara së fundi</h2>
         <Link href="/kerko" className="text-green-400 text-sm font-semibold">Shiko të gjitha →</Link>
       </div>
       <ul className="flex gap-3 overflow-x-auto snap-x scroll-px-4 sm:scroll-px-14 px-4 sm:px-14 pb-2">
