@@ -9,8 +9,9 @@ import CarCard from "./CarCard";
 
 import BannerSlideshow from "./BannerSlideshow";
 import FeaturedCar from "./FeaturedCar";
-import NewestStrip from "./NewestStrip";
 import NewsletterSection from "./NewsletterSection";
+
+const NEW_SINCE = Date.parse("2026-12-24T00:00:00+01:00");
 
 export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; readonly shops: Shop[] }) {
   const router = useRouter();
@@ -23,6 +24,13 @@ export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; 
 
   const fuels = useMemo(() => [...new Set(cars.map((c) => c.fuel))], [cars]);
   const years = useMemo(() => [...new Set(cars.map((c) => c.year))].sort((a, b) => b - a), [cars]);
+
+  // Mjetet e regjistruara nga NEW_SINCE e tutje (më i riu i pari), pastaj "Makina e Javës".
+  const spotlight = useMemo(() => {
+    const fresh = cars.filter((c) => c.created_at && Date.parse(c.created_at) >= NEW_SINCE).slice(0, 10);
+    const week = cars.find((c) => c.featured && !fresh.some((f) => f.id === c.id));
+    return week ? [...fresh, week] : fresh;
+  }, [cars]);
 
   function handleSearch() {
     const params = new URLSearchParams();
@@ -130,14 +138,12 @@ export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; 
             </div>
           )}
         </div>
-
-        <NewestStrip cars={cars.slice(0, 10)} />
       </section>
 
       {shops.length > 0 && <BannerSlideshow shops={shops} />}
 
-      {/* Makina e Javës */}
-      {(() => { const f = cars.find((c) => c.featured); return f ? <FeaturedCar car={f} /> : null; })()}
+      {/* Mjetet e reja, pastaj Makina e Javës */}
+      <FeaturedCar cars={spotlight} />
 
       {/* Kategoritë */}
       <div className="px-4 sm:px-14 pt-8 pb-2">
