@@ -37,10 +37,10 @@ const organizationJsonLd = {
 };
 
 export default async function Home() {
-  const [{ data: vehicleData }, { data: shopData }] = await Promise.all([
-    supabase.from("vehicles").select("*").order("created_at", { ascending: false }),
-    supabase.from("shops").select("*").order("package").order("name"),
-  ]);
+  const { data: vehicleData } = await supabase
+    .from("vehicles")
+    .select("*")
+    .order("created_at", { ascending: false });
 
   const vehicles = (vehicleData ?? []).map((v) => ({
     ...v,
@@ -55,7 +55,7 @@ export default async function Home() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
-      <CarBrowser cars={vehicles as unknown as Vehicle[]} shops={shopData ?? []} />
+      <CarBrowser cars={vehicles as unknown as Vehicle[]} />
     </>
   );
 }
