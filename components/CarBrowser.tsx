@@ -4,16 +4,14 @@ import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { Vehicle, Category, categoryIcons } from "../data/vehicles";
-import { Shop } from "../data/shops";
 import CarCard from "./CarCard";
 
-import BannerSlideshow from "./BannerSlideshow";
 import FeaturedCar from "./FeaturedCar";
 import NewsletterSection from "./NewsletterSection";
 
 const NEW_SINCE = Date.parse("2026-12-24T00:00:00+01:00");
 
-export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; readonly shops: Shop[] }) {
+export default function CarBrowser({ cars }: { readonly cars: Vehicle[] }) {
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [fuel, setFuel] = useState("");
@@ -139,8 +137,6 @@ export default function CarBrowser({ cars, shops }: { readonly cars: Vehicle[]; 
           )}
         </div>
       </section>
-
-      {shops.length > 0 && <BannerSlideshow shops={shops} />}
 
       {/* Mjetet e reja, pastaj Makina e Javës */}
       <FeaturedCar cars={spotlight} />
