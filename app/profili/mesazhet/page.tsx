@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappNumber } from "@/lib/phone";
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -138,7 +139,7 @@ export default function MesazhetPage() {
                       className="text-xs bg-green-50 text-green-700 hover:bg-green-100 font-semibold px-3 py-1.5 rounded-lg transition-colors">
                       📞 Telefono
                     </a>
-                    <a href={`https://wa.me/${inq.phone.replaceAll(" ", "").replaceAll("+", "")}`} target="_blank" rel="noopener noreferrer"
+                    <a href={`https://wa.me/${whatsappNumber(inq.phone)}`} target="_blank" rel="noopener noreferrer"
                       className="text-xs bg-[#e8fdf0] text-[#25D366] hover:bg-[#d0f8e0] font-semibold px-3 py-1.5 rounded-lg transition-colors">
                       WhatsApp
                     </a>

@@ -7,6 +7,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase-browser";
 import { albanianCities } from "../data/cities";
 import BrandModelSelect from "@/components/BrandModelSelect";
+import { registerWithoutEmail } from "@/app/auth/register-action";
+import { authErrorText, isEmailSendError, isUnconfirmed } from "@/lib/auth-errors";
 import { prepareGuestUploads, insertGuestVehicle, type GuestVehicleInput } from "@/app/shto-mjet/actions";
 
 const vehicleCategories: string[] = ["Makinë", "Kamion", "Motor", "Varkë", "Trailer", "Tjetër"];
@@ -76,6 +78,8 @@ export default function VehicleForm() {
   const [authMode, setAuthMode] = useState<"register" | "login">("register");
   const [account, setAccount] = useState({ emri: "", email: "", password: "" });
   const [pendingEmail, setPendingEmail] = useState(""); // u publikua, pret konfirmimin e emailit
+  const [emailDelayed, setEmailDelayed] = useState(false);
+  const createdAccount = useRef<{ email: string; id: string } | null>(null); // llogari e krijuar, nëse publikimi dështoi pas saj
 
   useEffect(() => {
     createClient().auth.getUser().then(({ data: { user } }) => setLoggedIn(!!user));
@@ -181,10 +185,12 @@ export default function VehicleForm() {
           setStatus("Duke hyrë…");
           const { data, error: err } = await supabase.auth.signInWithPassword({ email, password: account.password });
           if (err || !data.user) {
-            setError("Email ose fjalëkalimi është i gabuar.");
+            setError(isUnconfirmed(err) ? "Llogaria nuk është konfirmuar ende. Hap linkun që të dërguam me email." : "Email ose fjalëkalimi është i gabuar.");
             return;
           }
           user = data.user;
+        } else if (createdAccount.current?.email === email) {
+          pendingUserId = createdAccount.current.id;
         } else {
           setStatus("Duke krijuar llogarinë…");
           const { data, error: err } = await supabase.auth.signUp({
@@ -192,18 +198,29 @@ export default function VehicleForm() {
             password: account.password,
             options: { data: { emri: account.emri.trim(), mbiemri: "", telefoni: form.phone.trim() } },
           });
-          if (err || !data.user) {
-            setError(err?.message ?? "Regjistrimi dështoi.");
+          if (isEmailSendError(err)) {
+            // Emaili nuk niset dot tani: krijo llogarinë pa të, që njoftimi të mos humbasë
+            const reg = await registerWithoutEmail(email, account.password, {
+              emri: account.emri, mbiemri: "", telefoni: form.phone,
+            });
+            if (!reg.userId) {
+              if (reg.exists) setAuthMode("login");
+              setError(reg.error ?? "Regjistrimi dështoi.");
+              return;
+            }
+            pendingUserId = reg.userId;
+            setEmailDelayed(true);
+          } else if (err || !data.user) {
+            setError(authErrorText(err));
             return;
-          }
-          // Supabase kthen identities bosh kur emaili ekziston tashmë
-          if (data.user.identities && data.user.identities.length === 0) {
+          } else if (data.user.identities && data.user.identities.length === 0) {
             setAuthMode("login");
+            // Supabase kthen identities bosh kur emaili ekziston tashmë
             setError("Ky email ka tashmë llogari. Shkruaj fjalëkalimin dhe shtyp sërish Publiko.");
             return;
-          }
-          if (data.session) user = data.user;
+          } else if (data.session) user = data.user;
           else pendingUserId = data.user.id; // kërkohet konfirmim emaili
+          if (pendingUserId) createdAccount.current = { email, id: pendingUserId };
         }
       }
 
@@ -251,10 +268,14 @@ export default function VehicleForm() {
         <div className="text-5xl mb-4">🎉</div>
         <h2 className="text-xl font-bold text-gray-900 mb-2">Njoftimi u publikua!</h2>
         <p className="text-gray-500 text-sm">
-          Dërguam një link konfirmimi te <strong>{pendingEmail}</strong>.<br />
-          Konfirmo emailin që të hysh në llogari dhe të editosh ose fshish njoftimin kur të duash.
+          {emailDelayed ? (
+            <>Llogaria për <strong>{pendingEmail}</strong> u krijua. Kur të hysh herën e parë, do të kërkojmë të konfirmosh emailin.</>
+          ) : (
+            <>Dërguam një link konfirmimi te <strong>{pendingEmail}</strong>.<br />
+            Konfirmo emailin që të hysh në llogari dhe të editosh ose fshish njoftimin kur të duash.</>
+          )}
         </p>
-        <p className="text-xs text-gray-400 mt-4">Nuk e gjen? Kontrollo edhe Spam/Junk.</p>
+        {!emailDelayed && <p className="text-xs text-gray-400 mt-4">Nuk e gjen? Kontrollo edhe Spam/Junk.</p>}
         <Link href="/kerko" className="inline-block mt-6 text-sm text-green-600 font-semibold hover:underline">
           Shiko njoftimet →
         </Link>
@@ -306,7 +327,7 @@ export default function VehicleForm() {
             </div>
             <div>
               <label htmlFor="phone" className={labelClass}>Nr. Telefoni *</label>
-              <input id="phone" name="phone" type="tel" value={form.phone} onChange={onChange} placeholder="+355 6X XXX XXXX" className={inputClass} />
+              <input id="phone" name="phone" type="tel" value={form.phone} onChange={onChange} placeholder="069 XX XX XXX" className={inputClass} />
             </div>
             <div>
               <label htmlFor="color" className={labelClass}>Ngjyra</label>

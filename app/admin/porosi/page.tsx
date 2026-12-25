@@ -3,6 +3,7 @@
 import { useEffect, useState, useTransition } from "react";
 import { createClient } from "@/lib/supabase-browser";
 import { formatPrice } from "@/lib/price";
+import { whatsappNumber } from "@/lib/phone";
 
 const supabase = createClient();
 
@@ -35,8 +36,7 @@ function whatsappUrl(phone: string, order: Order) {
   const vehicle = [order.vehicle_year, order.vehicle_make, order.vehicle_model].filter(Boolean).join(" ");
   const price = formatPrice(order.product_price_from, order.product_price_to, order.currency);
   const msg = `Përshëndetje ${order.full_name}! 👋\n\nKemi konfirmuar porosinë tuaj për:\n🔧 *${order.product_name}*\n💰 Çmimi: ${price}${vehicle ? `\n🚗 Mjeti: ${vehicle}` : ""}\n\nDo ju kontaktojmë së shpejti me detajet e dërgimit. Faleminderit!`;
-  const clean = phone.replace(/\s/g, "");
-  return `https://wa.me/${clean.startsWith("+") ? clean.slice(1) : clean}?text=${encodeURIComponent(msg)}`;
+  return `https://wa.me/${whatsappNumber(phone)}?text=${encodeURIComponent(msg)}`;
 }
 
 export default function AdminPorosi() {

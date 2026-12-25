@@ -4,6 +4,8 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase-browser";
+import { registerWithoutEmail } from "@/app/auth/register-action";
+import { authErrorText, isEmailSendError, isUnconfirmed } from "@/lib/auth-errors";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -11,6 +13,7 @@ export default function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [registered, setRegistered] = useState(false);
+  const [emailDelayed, setEmailDelayed] = useState(false);
   const [resetSent, setResetSent] = useState(false);
   const [forgotEmail, setForgotEmail] = useState("");
 
@@ -32,6 +35,14 @@ export default function LoginPage() {
       email: loginData.email,
       password: loginData.password,
     });
+    if (isUnconfirmed(err)) {
+      const { error: resendError } = await supabase.auth.resend({ type: "signup", email: loginData.email.trim() });
+      setError(resendError
+        ? "Emaili yt nuk është konfirmuar ende dhe linku nuk u dërgua dot tani. Provo përsëri pas një ore."
+        : "Emaili yt nuk është konfirmuar ende. Të dërguam një link: hape dhe pastaj hyr përsëri.");
+      setLoading(false);
+      return;
+    }
     if (err) {
       setError("Email ose fjalëkalimi është i gabuar.");
       setLoading(false);
@@ -57,8 +68,18 @@ export default function LoginPage() {
         },
       },
     });
+    if (isEmailSendError(err)) {
+      const reg = await registerWithoutEmail(regData.email, regData.password, {
+        emri: regData.emri, mbiemri: regData.mbiemri, telefoni: regData.telefoni,
+      });
+      setLoading(false);
+      if (!reg.userId) { setError(reg.error ?? "Regjistrimi dështoi."); return; }
+      setEmailDelayed(true);
+      setRegistered(true);
+      return;
+    }
     if (err) {
-      setError(err.message);
+      setError(authErrorText(err));
       setLoading(false);
       return;
     }
@@ -87,12 +108,16 @@ export default function LoginPage() {
     <div className="min-h-screen flex items-center justify-center px-4 py-12 bg-gray-50">
       <div className="w-full max-w-md bg-white rounded-2xl shadow-md p-10 text-center">
         <div className="text-5xl mb-4">📧</div>
-        <h2 className="text-xl font-bold text-gray-900 mb-2">Kontrollo emailin tënd</h2>
+        <h2 className="text-xl font-bold text-gray-900 mb-2">{emailDelayed ? "Llogaria u krijua" : "Kontrollo emailin tënd"}</h2>
         <p className="text-gray-500 text-sm">
-          Dërguam një link konfirmimi te <strong>{regData.email}</strong>.<br />
-          Kliko linkun për të aktivizuar llogarinë.
+          {emailDelayed ? (
+            <>Emaili i konfirmimit nuk niset dot tani. Provo të hysh pas një ore dhe do të provojmë ta dërgojmë përsëri te <strong>{regData.email}</strong>.</>
+          ) : (
+            <>Dërguam një link konfirmimi te <strong>{regData.email}</strong>.<br />
+            Kliko linkun për të aktivizuar llogarinë.</>
+          )}
         </p>
-        <p className="text-xs text-gray-400 mt-4">Nuk e gjen? Kontrollo edhe Spam/Junk.</p>
+        {!emailDelayed && <p className="text-xs text-gray-400 mt-4">Nuk e gjen? Kontrollo edhe Spam/Junk.</p>}
       </div>
     </div>
   );
