@@ -165,7 +165,7 @@ export default async function CarPage({
               </div>
             ) : (
               <div className="flex flex-col gap-3">
-                <ContactButtons brand={car.brand} model={car.model} vehicleId={car.id} isLoggedIn={!!user} />
+                <ContactButtons brand={car.brand} model={car.model} phone={car.phone ?? undefined} vehicleId={car.id} isLoggedIn={!!user} />
                 {user && (
                   <AppointmentModal
                     vehicleId={car.id}

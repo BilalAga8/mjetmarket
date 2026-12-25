@@ -1,5 +1,6 @@
 "use client";
 
+import { whatsappNumber } from "@/lib/phone";
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase-browser";
 
@@ -138,7 +139,7 @@ export default function AdminMesazhet() {
                         className="text-xs bg-green-900 text-green-300 hover:bg-green-800 font-semibold px-3 py-1.5 rounded-lg transition-colors">
                         📞 Telefono
                       </a>
-                      <a href={`https://wa.me/${inq.phone.replaceAll(" ", "").replaceAll("+", "")}`} target="_blank" rel="noopener noreferrer"
+                      <a href={`https://wa.me/${whatsappNumber(inq.phone)}`} target="_blank" rel="noopener noreferrer"
                         className="text-xs bg-[#1a3a2a] text-[#25D366] hover:bg-[#1f4a33] font-semibold px-3 py-1.5 rounded-lg transition-colors">
                         WhatsApp
                       </a>
