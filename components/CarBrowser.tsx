@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
@@ -174,6 +175,16 @@ export default function CarBrowser({ cars }: { readonly cars: Vehicle[] }) {
               <CarCard key={car.id} car={car} />
             ))}
         </div>
+      </div>
+
+      <div className="px-4 sm:px-14 pb-8">
+        <Link href="/akademia" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gray-900 text-white px-5 py-5 hover:bg-gray-800 transition-colors">
+          <span>
+            <span className="block text-lg font-extrabold">Shiko motorin nga brenda, në 3D</span>
+            <span className="block text-sm text-gray-300">Akademia MjetMarket: mëso çfarë të kontrollosh para se të blesh.</span>
+          </span>
+          <span className="rounded-xl bg-green-500 text-green-950 text-sm font-bold px-4 py-2.5">Provoje falas</span>
+        </Link>
       </div>
 
       <NewsletterSection />
