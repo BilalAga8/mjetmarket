@@ -19,6 +19,7 @@ export default function Navbar() {
     { href: "/kerko",        label: t.nav.search },
     { href: "/pjese-kembimi",label: t.nav.parts },
     { href: "/kontrollo",    label: t.nav.vin },
+    { href: "/akademia",     label: t.nav.academy, isNew: true },
     { href: "/blog",         label: t.nav.blog },
     { href: "/faq",          label: t.nav.faq },
     { href: "/kontakti",     label: t.nav.contact },
@@ -62,9 +63,10 @@ export default function Navbar() {
         {/* Desktop Links */}
         <ul className="hidden md:flex items-center gap-6 text-sm text-gray-500">
           {links.map((l) => (
-            <li key={l.href}>
+            <li key={l.href} className={l.isNew ? "hidden lg:block" : ""}>
               <Link href={l.href} className={`hover:text-gray-900 transition-colors font-medium ${pathname === l.href ? "text-green-600" : ""}`}>
                 {l.label}
+                {l.isNew && <span className="hidden xl:inline ml-1.5 whitespace-nowrap rounded-full bg-green-100 px-1.5 py-0.5 text-[11px] font-bold text-green-800">{t.nav.isNew}</span>}
               </Link>
             </li>
           ))}
@@ -197,6 +199,7 @@ export default function Navbar() {
               className={`px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${pathname === l.href ? "bg-green-50 text-green-700" : "text-gray-600 hover:bg-gray-50 hover:text-gray-900"}`}
             >
               {l.label}
+              {l.isNew && <span className="ml-1.5 rounded-full bg-green-100 px-1.5 py-0.5 text-[11px] font-bold text-green-800">{t.nav.isNew}</span>}
             </Link>
           ))}
         </div>
