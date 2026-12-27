@@ -68,15 +68,15 @@ const faqs = [
     items: [
       {
         q: "A mund të gjej pjesë këmbimi në MjetMarket?",
-        a: "Po, faqja Pjesë Këmbimi & Servise lisiston furnitorët e besuara të pjesëve të këmbimit sipas kategorisë. Mund t'i kontaktosh direkt për disponueshmërinë dhe çmimet.",
+        a: "Po. Pjesët i porosit direkt nga MjetMarket te faqja Pjesë Këmbimi. Nëse nuk e gjen pjesën, na dërgo numrin e shasisë dhe e kërkojmë ne.",
       },
       {
         q: "Si gjej një servis të besuar pranë meje?",
         a: "Te faqja Pjesë Këmbimi & Servise gjen listën e serviseve të verifikuara me emrin, qytetin dhe numrin e kontaktit. Të gjithë janë kontrolluar nga ekipi ynë.",
       },
       {
-        q: "Si regjistrohem si servis ose furnitor?",
-        a: "Na kontaktoni direkt nëpërmjet faqes Kontakt ose në info@shitetmakina.al dhe ekipi ynë do t'ju udhëzojë për listimin si partner.",
+        q: "Si regjistrohem si servis?",
+        a: "Na kontaktoni direkt nëpërmjet faqes Kontakt ose në info@shitetmakina.al dhe ekipi ynë do t'ju udhëzojë për listimin e servisit.",
       },
     ],
   },

@@ -10,8 +10,6 @@ type Profile = { emri: string; email: string };
 const navItems = [
   { href: "/admin/dashboard",   label: "Dashboard",   icon: "📊" },
   { href: "/admin/mjetet",      label: "Mjetet",      icon: "🚗" },
-  { href: "/admin/sallone",     label: "Sallone",     icon: "🏪" },
-  { href: "/admin/dyqanet",     label: "Dyqanet",     icon: "🔧" },
   { href: "/admin/pjeset",      label: "Pjesët",      icon: "⚙️" },
   { href: "/admin/kontaktet",   label: "Kontaktet",   icon: "✉️" },
   { href: "/admin/newsletter",  label: "Newsletter",  icon: "📧" },

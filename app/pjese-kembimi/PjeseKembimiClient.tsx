@@ -426,7 +426,6 @@ export default function PjeseKembimiClient({ categories, products = [], initialC
                               ) : (
                                 <p className="text-sm font-semibold text-gray-500">Çmim me kërkesë</p>
                               )}
-                              {p.shops_count > 0 && <p className="text-[11px] text-gray-400">{p.shops_count} dyqane ofertojnë</p>}
                               <button
                                 onClick={() => setBuyNowProduct({
                                   id: p.id, name: p.name,

@@ -26,7 +26,7 @@ export async function generateMetadata({ searchParams }: PageProps): Promise<Met
     description = `Gjej ${category.toLowerCase()} të përshtatshme për ${make} me çmimin më të mirë në Shqipëri. OEM dhe ekuivalente.`;
   } else if (category) {
     title = `${category} — Çmimi dhe Oferta | MjetMarket`;
-    description = `Porosit ${category.toLowerCase()} cilësor për makinën tënde. Oferta nga dyqane të besuara në Shqipëri.`;
+    description = `Porosit ${category.toLowerCase()} cilësor për makinën tënde. Porosit direkt nga MjetMarket, në Shqipëri.`;
   } else if (quality) {
     title = `Pjesë Këmbimi ${qualityLabel[quality] ?? quality} | MjetMarket`;
     description = `Blen pjesë këmbimi ${(qualityLabel[quality] ?? quality).toLowerCase()} për makinën tënde. Çmime konkurruese, dërgesë në të gjithë Shqipërinë.`;
@@ -103,7 +103,7 @@ export default async function PjeseKembimiPage({ searchParams }: PageProps) {
           lowPrice: p.price_from ?? p.price_to,
           highPrice: p.price_to ?? p.price_from,
           priceCurrency: p.currency ?? "EUR",
-          offerCount: p.shops_count ?? 1,
+          offerCount: 1,
           availability: "https://schema.org/InStock",
         } : undefined,
       },

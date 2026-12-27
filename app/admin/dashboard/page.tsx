@@ -8,7 +8,6 @@ export default async function Dashboard() {
 
   const [
     { count: vehicleCount },
-    { count: shopCount },
     { count: serviceCount },
     { count: userCount },
     { count: messageCount },
@@ -16,7 +15,6 @@ export default async function Dashboard() {
     { data: recentVehicles },
   ] = await Promise.all([
     supabase.from("vehicles").select("*", { count: "exact", head: true }),
-    supabase.from("shops").select("*", { count: "exact", head: true }),
     supabase.from("services").select("*", { count: "exact", head: true }),
     supabase.from("profiles").select("*", { count: "exact", head: true }),
     supabase.from("vehicle_inquiries").select("*", { count: "exact", head: true }),
@@ -26,7 +24,6 @@ export default async function Dashboard() {
 
   const stats = [
     { label: "Mjete Totale",     value: vehicleCount ?? 0, icon: "🚗", color: "bg-blue-500/10 text-blue-400" },
-    { label: "Dyqane Pjesësh",   value: shopCount ?? 0,    icon: "🔧", color: "bg-green-500/10 text-green-400" },
     { label: "Servise Partnere", value: serviceCount ?? 0, icon: "⚡", color: "bg-purple-500/10 text-purple-400" },
     { label: "Përdorues",        value: userCount ?? 0,    icon: "👤", color: "bg-orange-500/10 text-orange-400" },
     { label: "Mesazhe",          value: messageCount ?? 0, icon: "✉️", color: "bg-cyan-500/10 text-cyan-400" },
