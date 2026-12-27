@@ -8,7 +8,7 @@ import StoryIntro from "./StoryIntro";
 const CHAPTERS = [
   { sq: "Njihu me makinën", en: "Meet the car", href: "/akademia/makina" },
   { sq: "Motori", en: "The engine", href: "/akademia/motori" },
-  { sq: "Vaji dhe ftohja", en: "Oil and cooling" },
+  { sq: "Vaji dhe ftohja", en: "Oil and cooling", href: "/akademia/vaji" },
   { sq: "Karburanti dhe turboja", en: "Fuel and turbo" },
   { sq: "Bateria dhe ndezja", en: "Battery and ignition" },
   { sq: "Kambio dhe friksioni", en: "Gearbox and clutch" },
