@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useLanguage } from "@/lib/lang";
 import InterestButton from "./InterestButton";
+import StoryIntro from "./StoryIntro";
 
 const CHAPTERS = [
   { sq: "Njihu me makinën", en: "Meet the car" },
@@ -39,7 +40,8 @@ export default function AkademiaHome() {
 
   return (
     <div className="bg-white">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+      <StoryIntro />
+      <div id="kursi" className="scroll-mt-16 max-w-5xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
         <div className="grid md:grid-cols-2 gap-8 items-center">
           <div>
             <p className="text-sm font-semibold text-green-700 mb-3">{t.name}</p>
