@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/lib/lang";
 import { CHECK, OFF, PARTS, QUIZ, STROKES, T, phase } from "@/lib/akademia/motori";
-import InterestButton from "./InterestButton";
 import Quiz from "./Quiz";
 
 type Part = keyof typeof PARTS;
@@ -166,10 +165,7 @@ export default function EngineLesson() {
       <Quiz questions={QUIZ} label={t.show} onShow={(q) => showOnEngine(q.part as Part, q.at)} />
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-4 grid gap-4">
-        <section className="rounded-2xl bg-gray-900 text-white p-6 grid gap-4">
-          <p className="text-gray-300">{t.next} <strong className="text-white">{t.nextN}</strong>. {t.soon}</p>
-          <InterestButton place="motori" />
-        </section>
+        <Link href="/akademia/vaji" className="grid place-items-center min-h-13 px-5 rounded-xl bg-green-700 hover:bg-green-800 font-bold text-white text-center">{t.next} {t.nextN}</Link>
         <Link href="/pjese-kembimi" className="grid place-items-center min-h-13 px-5 rounded-xl border border-gray-300 font-bold text-green-700 hover:bg-gray-50 text-center">{t.shop}</Link>
       </div>
     </div>
