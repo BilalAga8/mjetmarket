@@ -285,11 +285,6 @@ function ProductForm({ initial, onSave, onCancel, pending }: {
           <option value="EUR">Euro (€)</option>
         </select>
       </div>
-      <div>
-        <label className={labelCls}>Dyqane që ofertojnë</label>
-        <input type="number" min={0} value={form.shops_count} onChange={(e) => setForm(p => ({ ...p, shops_count: e.target.value }))}
-          className={inputCls} />
-      </div>
       <div className="flex items-center gap-3 pt-5">
         <input type="checkbox" id="is_active" checked={form.is_active}
           onChange={(e) => setForm(p => ({ ...p, is_active: e.target.checked }))}
@@ -425,7 +420,6 @@ export default function AdminProduktet() {
                     {p.compatible_makes.length > 0 ? p.compatible_makes.join(", ") : "Të gjitha markat"}
                     {(p.year_from || p.year_to) && ` · ${p.year_from ?? ""}–${p.year_to ?? ""}`}
                     {(p.price_from || p.price_to) && ` · ${formatPrice(p.price_from, p.price_to, p.currency)}`}
-                    {` · ${p.shops_count} dyqane`}
                   </p>
                 </div>
 
