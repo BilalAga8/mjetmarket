@@ -6,7 +6,7 @@ import InterestButton from "./InterestButton";
 import StoryIntro from "./StoryIntro";
 
 const CHAPTERS = [
-  { sq: "Njihu me makinën", en: "Meet the car" },
+  { sq: "Njihu me makinën", en: "Meet the car", href: "/akademia/makina" },
   { sq: "Motori", en: "The engine", href: "/akademia/motori" },
   { sq: "Vaji dhe ftohja", en: "Oil and cooling" },
   { sq: "Karburanti dhe turboja", en: "Fuel and turbo" },
@@ -22,13 +22,13 @@ const TEXT = {
   sq: {
     name: "Akademia MjetMarket", title: "Kupto makinën para se ta blesh",
     lead: "Modele 3D që i rrotullon me gisht. Prek një pjesë dhe shiko si punon, në shqip dhe anglisht.",
-    start: "Fillo falas me motorin", list: "Kapitujt", ready: "Falas", soon: "Së shpejti",
+    start: "Fillo falas", list: "Kapitujt", ready: "Falas", soon: "Së shpejti",
     ctaT: "Mos u mashtro kur blen makinë", ctaP: "Po e përgatisim kursin e plotë. Na trego nëse e do dhe e bëjmë më shpejt.",
   },
   en: {
     name: "MjetMarket Academy", title: "Understand the car before you buy it",
     lead: "3D models you turn with your finger. Tap a part and see how it works, in Albanian and English.",
-    start: "Start free with the engine", list: "Chapters", ready: "Free", soon: "Coming soon",
+    start: "Start free", list: "Chapters", ready: "Free", soon: "Coming soon",
     ctaT: "Don't get fooled when buying a car", ctaP: "We are preparing the full course. Tell us if you want it and we will make it sooner.",
   },
 };
@@ -47,11 +47,11 @@ export default function AkademiaHome() {
             <p className="text-sm font-semibold text-green-700 mb-3">{t.name}</p>
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight leading-[1.08] text-gray-900 mb-4 text-balance">{t.title}</h1>
             <p className="text-gray-600 leading-relaxed mb-6">{t.lead}</p>
-            <Link href="/akademia/motori" className="flex sm:inline-flex items-center justify-center min-h-13 px-6 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold transition-colors">
+            <Link href="/akademia/makina" className="flex sm:inline-flex items-center justify-center min-h-13 px-6 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold transition-colors">
               {t.start}
             </Link>
           </div>
-          <Link href="/akademia/motori" aria-label={t.start} className="block rounded-2xl overflow-hidden bg-gray-900">
+          <Link href="/akademia/makina" aria-label={t.start} className="block rounded-2xl overflow-hidden bg-gray-900">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src="/akademia/motori.jpg" alt="" width={1000} height={857} className="w-full h-auto" />
           </Link>
