@@ -1,18 +1,23 @@
 "use client";
 
 import { useState } from "react";
+import { createClient } from "@/lib/supabase-browser";
+
+const supabase = createClient();
 
 export default function NewsletterSection() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "success" | "error">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "invalid" | "failed">("idle");
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!email.includes("@")) { setStatus("error"); return; }
+    const clean = email.trim().toLowerCase();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clean)) { setStatus("invalid"); return; }
 
-    const existing = JSON.parse(localStorage.getItem("newsletter_subscribers") || "[]");
-    if (existing.includes(email)) { setStatus("success"); return; }
-    localStorage.setItem("newsletter_subscribers", JSON.stringify([...existing, email]));
+    setStatus("sending");
+    const { error } = await supabase.from("newsletter_subscribers").insert({ email: clean });
+    // 23505: ky email është regjistruar më parë
+    if (error && error.code !== "23505") { setStatus("failed"); return; }
     setStatus("success");
     setEmail("");
   }
@@ -39,20 +44,20 @@ export default function NewsletterSection() {
               value={email}
               onChange={(e) => { setEmail(e.target.value); setStatus("idle"); }}
               placeholder="emri@email.com"
-              className={`flex-1 bg-white text-gray-800 placeholder-gray-400 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-white/50 ${status === "error" ? "ring-2 ring-red-300" : ""}`}
+              className={`flex-1 bg-white text-gray-800 placeholder-gray-400 text-sm font-medium rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-white/50 ${status === "invalid" ? "ring-2 ring-red-300" : ""}`}
             />
             <button
               type="submit"
-              className="bg-gray-900 hover:bg-gray-800 text-white font-semibold px-6 py-3 rounded-xl transition-colors whitespace-nowrap"
+              disabled={status === "sending"}
+              className="bg-gray-900 hover:bg-gray-800 disabled:opacity-60 text-white font-semibold px-6 py-3 rounded-xl transition-colors whitespace-nowrap"
             >
-              Regjistrohu
+              {status === "sending" ? "Duke dërguar..." : "Regjistrohu"}
             </button>
           </form>
         )}
 
-        {status === "error" && (
-          <p className="text-red-200 text-xs mt-2">Ju lutemi shkruani një email të vlefshëm.</p>
-        )}
+        {status === "invalid" && <p role="alert" className="text-white text-sm font-semibold mt-3">Shkruaj një email të vlefshëm.</p>}
+        {status === "failed" && <p role="alert" className="text-white text-sm font-semibold mt-3">Email-i nuk u ruajt. Provo përsëri pas pak.</p>}
 
         <p className="text-green-200/60 text-xs mt-4">Pa spam. Mund të çregjistohesh kurdo.</p>
       </div>
