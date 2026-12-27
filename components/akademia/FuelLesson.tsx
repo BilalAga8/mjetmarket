@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useLanguage } from "@/lib/lang";
 import { T } from "@/lib/akademia/motori";
 import { FUEL_CHECK, FUEL_PARTS, FUEL_QUIZ, FUEL_STATES, T4, boostBar, fuelState } from "@/lib/akademia/karburanti";
-import InterestButton from "./InterestButton";
 import Quiz from "./Quiz";
 
 type Part = keyof typeof FUEL_PARTS;
@@ -147,10 +146,7 @@ export default function FuelLesson() {
       <Quiz questions={FUEL_QUIZ} label={t.show} onShow={(q) => { setPart(q.part as Part); setGas(q.gas); setFault(q.fault as Fault); setShow("both"); setPlay(!reduced()); stage.current?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); }} />
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-4 grid gap-4">
-        <section className="rounded-2xl bg-gray-900 text-white p-6 grid gap-4">
-          <p className="text-gray-300">{t.next} <strong className="text-white">{t.nextN}</strong>. {t.soon}</p>
-          <InterestButton place="karburanti" />
-        </section>
+        <Link href="/akademia/bateria" className="grid place-items-center min-h-13 px-5 rounded-xl bg-green-700 hover:bg-green-800 font-bold text-white text-center">{t.next} {t.nextN}</Link>
         <Link href="/pjese-kembimi" className="grid place-items-center min-h-13 px-5 rounded-xl border border-gray-300 font-bold text-green-700 hover:bg-gray-50 text-center">{t.shop}</Link>
       </div>
     </div>
