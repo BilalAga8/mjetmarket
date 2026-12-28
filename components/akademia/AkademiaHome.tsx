@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/lib/lang";
-import InterestButton from "./InterestButton";
 import StoryIntro from "./StoryIntro";
 
 const CHAPTERS = [
@@ -14,22 +13,22 @@ const CHAPTERS = [
   { sq: "Kambio dhe friksioni", en: "Gearbox and clutch", href: "/akademia/kambio" },
   { sq: "Frenat", en: "Brakes", href: "/akademia/frenat" },
   { sq: "Amortizatorët dhe gomat", en: "Suspension and tyres", href: "/akademia/amortizatoret" },
-  { sq: "Kroskoti dhe diagnostikimi", en: "Dashboard and diagnostics" },
-  { sq: "Kontrolli para blerjes", en: "Pre-purchase check" },
+  { sq: "Kroskoti dhe diagnostikimi", en: "Dashboard and diagnostics", href: "/akademia/kroskoti" },
+  { sq: "Kontrolli para blerjes", en: "Pre-purchase check", href: "/akademia/kontrolli" },
 ];
 
 const TEXT = {
   sq: {
     name: "Akademia MjetMarket", title: "Kupto makinën para se ta blesh",
     lead: "Modele 3D që i rrotullon me gisht. Prek një pjesë dhe shiko si punon, në shqip dhe anglisht.",
-    start: "Fillo falas", list: "Kapitujt", ready: "Falas", soon: "Së shpejti",
-    ctaT: "Mos u mashtro kur blen makinë", ctaP: "Po e përgatisim kursin e plotë. Na trego nëse e do dhe e bëjmë më shpejt.",
+    start: "Fillo falas", list: "Kapitujt", ready: "Falas",
+    ctaT: "Mos u mashtro kur blen makinë", ctaP: "Provo tre makina me defekte të fshehura dhe merr listën e kontrollit për te shitësi.", ctaB: "Hap listën e kontrollit",
   },
   en: {
     name: "MjetMarket Academy", title: "Understand the car before you buy it",
     lead: "3D models you turn with your finger. Tap a part and see how it works, in Albanian and English.",
-    start: "Start free", list: "Chapters", ready: "Free", soon: "Coming soon",
-    ctaT: "Don't get fooled when buying a car", ctaP: "We are preparing the full course. Tell us if you want it and we will make it sooner.",
+    start: "Start free", list: "Chapters", ready: "Free",
+    ctaT: "Don't get fooled when buying a car", ctaP: "Try three cars with hidden faults and get the checklist for the seller visit.", ctaB: "Open the checklist",
   },
 };
 
@@ -62,18 +61,18 @@ export default function AkademiaHome() {
           {CHAPTERS.map((c, i) => {
             const row = (
               <>
-                <span className={`w-8 text-xl font-extrabold ${c.href ? "text-green-700" : "text-gray-500"}`}>{i + 1}</span>
+                <span className="w-8 text-xl font-extrabold text-green-700">{i + 1}</span>
                 <span className="flex-1 min-w-0">
                   <span className="block font-bold text-gray-900">{c[lang]}</span>
                   <span className="block text-sm text-gray-500">{c[other]}</span>
                 </span>
-                <span className={`text-sm font-semibold ${c.href ? "text-green-700" : "text-gray-500"}`}>{c.href ? t.ready : t.soon}</span>
+                <span className="text-sm font-semibold text-green-700">{t.ready}</span>
               </>
             );
-            const cls = "flex items-center gap-3 px-4 sm:px-5 py-3 min-h-17";
+            const cls = "flex items-center gap-3 px-4 sm:px-5 py-3 min-h-17 bg-green-50 hover:bg-green-100 transition-colors";
             return (
               <li key={c.en}>
-                {c.href ? <Link href={c.href} className={`${cls} bg-green-50 hover:bg-green-100 transition-colors`}>{row}</Link> : <div className={cls}>{row}</div>}
+                <Link href={c.href} className={cls}>{row}</Link>
               </li>
             );
           })}
@@ -82,7 +81,7 @@ export default function AkademiaHome() {
         <section className="mt-10 rounded-2xl bg-gray-900 text-white p-6 sm:p-10">
           <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-balance">{t.ctaT}</h2>
           <p className="text-gray-300 mb-5 max-w-xl">{t.ctaP}</p>
-          <InterestButton place="akademia" />
+          <Link href="/akademia/kontrolli" className="inline-grid place-items-center w-full sm:w-auto min-h-13 px-6 rounded-xl bg-green-500 hover:bg-green-400 text-green-950 font-bold transition-colors">{t.ctaB}</Link>
         </section>
       </div>
     </div>
