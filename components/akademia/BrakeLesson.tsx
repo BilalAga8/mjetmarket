@@ -6,7 +6,6 @@ import { useLanguage } from "@/lib/lang";
 import { T } from "@/lib/akademia/motori";
 import { brakeDist, decel, reactDist } from "@/lib/akademia/brakesim";
 import { BRAKE_CHECK, BRAKE_FAIL, BRAKE_PARTS, BRAKE_QUIZ, BRAKE_STATES, T7, brakeState } from "@/lib/akademia/frenat";
-import InterestButton from "./InterestButton";
 import Quiz from "./Quiz";
 
 type Part = keyof typeof BRAKE_PARTS;
@@ -176,10 +175,7 @@ export default function BrakeLesson() {
       <Quiz questions={BRAKE_QUIZ} label={t.show} onShow={(q) => { setPart(q.part as Part); change(() => { setKmh(q.kmh); setFault(q.fault as Fault); setWet(q.wet); }); stage.current?.scrollIntoView({ behavior: reduced() ? "auto" : "smooth" }); }} />
 
       <div className="max-w-2xl mx-auto px-4 sm:px-6 pb-4 grid gap-4">
-        <section className="rounded-2xl bg-gray-900 text-white p-6 grid gap-4">
-          <p className="text-gray-300">{t.next} <strong className="text-white">{t.nextN}</strong>. {t.soon}</p>
-          <InterestButton place="frenat" />
-        </section>
+        <Link href="/akademia/amortizatoret" className="grid place-items-center min-h-13 px-5 rounded-xl bg-green-700 hover:bg-green-800 font-bold text-white text-center">{t.next} {t.nextN}</Link>
         <Link href="/pjese-kembimi" className="grid place-items-center min-h-13 px-5 rounded-xl border border-gray-300 font-bold text-green-700 hover:bg-gray-50 text-center">{t.shop}</Link>
       </div>
     </div>

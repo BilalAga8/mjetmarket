@@ -13,7 +13,7 @@ const CHAPTERS = [
   { sq: "Bateria dhe ndezja", en: "Battery and ignition", href: "/akademia/bateria" },
   { sq: "Kambio dhe friksioni", en: "Gearbox and clutch", href: "/akademia/kambio" },
   { sq: "Frenat", en: "Brakes", href: "/akademia/frenat" },
-  { sq: "Amortizatorët dhe gomat", en: "Suspension and tyres" },
+  { sq: "Amortizatorët dhe gomat", en: "Suspension and tyres", href: "/akademia/amortizatoret" },
   { sq: "Kroskoti dhe diagnostikimi", en: "Dashboard and diagnostics" },
   { sq: "Kontrolli para blerjes", en: "Pre-purchase check" },
 ];
