@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useLanguage } from "@/lib/lang";
 
 const GAP = 1000; // largësia mes ndalesave në vizatim
