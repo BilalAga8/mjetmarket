@@ -72,7 +72,7 @@ export const m2: Module = {
       "Mos e hap kurrë tapën me motor të nxehtë: lëngu del si avull dhe djeg. Antifrizi është helm me shije të ëmbël. Mbaje larg fëmijëve dhe kafshëve.",
       "Gjej një rrjedhje dhe mbush sistemin", ["Me motor të ftohtë lidh pompën e provës te tapa.", "Jep presionin e shkruar te tapa, jo më shumë.", "Prit 10–15 minuta. Nëse bie, kërko lagështi te tubat, pompa, radiatori dhe në kabinë.", "Nëse nuk sheh asgjë jashtë, kontrollo vajin dhe guarnicionin e kokës.", "Riparo dhe zbraz lëngun e vjetër në enë.", "Hap ngrohjen në maksimum dhe pikat e ajrimit.", "Mbushe ngadalë, ndize dhe lëre derisa të hapet termostati.", "Kur të ftohet, plotëso nivelin."],
       "Makina nxehet në trafik, por në autostradë temperatura bie. Çfarë kontrollon e para?", "Ventilatorin: siguresën, relenë, motorin dhe komandën. Në autostradë ajri i rrugës e bën punën e tij, prandaj problemi fshihet.",
-      "Me motor të ftohtë, shiko nivelin dhe ngjyrën e lëngut te një makinë. Pastaj ndize dhe vër re kur ngrohet tubi i radiatorit.",
+      "Vizato rrugën e lëngut ftohës dy herë: me termostat të mbyllur dhe me termostat të hapur.",
       [["Motori ngrohet shumë ngadalë dhe harxhon më shumë. Dyshon:", ["Radiatorin e bllokuar", "Tapën e vajit", "Termostatin e bllokuar hapur"], 2, "Lëngu kalon gjithmonë te radiatori dhe motori nuk arrin temperaturën."],
         ["Pse sistemi mbahet nën presion?", ["Që lëngu të vlojë më vonë", "Që pompa të bëjë më pak zhurmë", "Që të harxhohet më pak lëng"], 0, "Presioni e rrit temperaturën e vlimit."]]),
     L("guarnicioni", "Guarnicioni i kokës", 3, "Ta vërtetosh defektin para se të hapësh motorin.",
