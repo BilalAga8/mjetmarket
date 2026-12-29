@@ -1,10 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
 import { PASS, useProgress } from "@/lib/akademia/progress";
 import type { Outline } from "@/lib/akademia/kursi";
-import { K, MAIN, SIDE } from "./kursi";
+import { COURSE_LANG, K, MAIN, SIDE } from "./kursi";
 import StoryIntro from "./StoryIntro";
 
 const MODELS = [
@@ -38,7 +37,7 @@ const TEXT = {
 };
 
 export default function AkademiaHome({ modules }: { modules: Outline[] }) {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const t = TEXT[lang];
   const { progress, status } = useProgress();
   const all = modules.flatMap((m) => m.lessons.map((l) => ({ m: m.id, l: l.id })));

@@ -1,12 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
 import { PASS, useProgress } from "@/lib/akademia/progress";
-import { K, MAIN } from "./kursi";
+import { COURSE_LANG, K, MAIN } from "./kursi";
 
 export default function CertificateView({ modules }: { modules: { id: string; t: string }[] }) {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const sq = lang === "sq";
   const { progress, name, status } = useProgress();
   const left = modules.filter((m) => (progress.p[m.id] ?? 0) < PASS);

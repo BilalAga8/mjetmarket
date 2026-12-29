@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 import { ELECTRIC_CHECK, ELECTRIC_PARTS, ELECTRIC_QUIZ, ELECTRIC_STATES, JUMP, T5, electricState, volts } from "@/lib/akademia/bateria";
 import Quiz from "./Quiz";
@@ -15,7 +15,7 @@ type Engine = { paint: () => void; dolly: (f: number) => void; dispose: () => vo
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function ElectricLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = { ...T[lang], ...T5[lang] };
   const other = lang === "sq" ? "en" : "sq";
 
@@ -122,6 +122,7 @@ export default function ElectricLesson() {
           </div>
 
           <div className="px-5 pt-1 pb-6 grid gap-3 content-center">
+            <ModelLangSwitch />
             <div aria-live="polite" className={`rounded-xl p-4 min-h-37 ${bad ? "bg-red-900" : "bg-gray-800"}`}>
               <h2 className="text-lg font-extrabold mb-1">{now[lang][0]}</h2>
               <p className="text-[15px] leading-relaxed text-gray-200">{now[lang][1]}</p>

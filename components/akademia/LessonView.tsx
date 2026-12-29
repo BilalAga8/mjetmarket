@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
 import { useProgress } from "@/lib/akademia/progress";
 import type { Lesson, Q } from "@/lib/akademia/kursi/types";
-import { K, MAIN, SIDE } from "./kursi";
+import { COURSE_LANG, K, MAIN, SIDE } from "./kursi";
 
 type Props = { lesson: Lesson; module: { id: string; t: string; n: number; models: [string, string][] }; n: number; total: number; next: { id: string; t: string } | null };
 
@@ -24,7 +23,7 @@ function Question({ q, yes, no }: { q: Q; yes: string; no: string }) {
 }
 
 export default function LessonView({ lesson: l, module: m, n, total, next }: Props) {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const t = K[lang];
   const { progress, save, status } = useProgress();
   const [state, setState] = useState<"" | "saving" | "err">("");

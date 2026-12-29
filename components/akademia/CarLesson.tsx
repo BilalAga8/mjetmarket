@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 import { CAR_CHECK, CAR_PARTS, CAR_QUIZ, T1 } from "@/lib/akademia/makina";
 import Quiz from "./Quiz";
@@ -13,7 +13,7 @@ type Engine = { paint: () => void; dolly: (f: number) => void; dispose: () => vo
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function CarLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = { ...T[lang], ...T1[lang] };
   const other = lang === "sq" ? "en" : "sq";
 
@@ -85,6 +85,7 @@ export default function CarLesson() {
           </div>
         </div>
         <div className="max-w-2xl mx-auto px-5 pt-1 pb-6 grid gap-3">
+          <ModelLangSwitch />
           <div className="grid grid-cols-2 gap-2.5">
             <button onClick={() => setInside(!inside)} aria-pressed={inside} className="h-12.5 rounded-xl bg-green-500 text-green-950 font-bold">{inside ? t.shut : t.inside}</button>
             <button onClick={() => setPlay(!play)} className="h-12.5 rounded-xl border border-gray-500 font-bold">{play ? t.stop : t.play}</button>

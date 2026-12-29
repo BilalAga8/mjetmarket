@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState } from "react";
+import { createContext, useContext, useSyncExternalStore } from "react";
 
 export type Lang = "sq" | "en";
 
@@ -299,23 +299,32 @@ const LanguageContext = createContext<{
   t: translations.sq,
 });
 
+/** Gjuha e ruajtur te shfletuesi. Shqipja është e para; anglishtja shfaqet vetëm kur e zgjedh vizitori. */
+export function langStore(key: string) {
+  const listeners = new Set<() => void>();
+  let memory: Lang | null = null; // kur shfletuesi nuk lejon ruajtjen
+  return {
+    subscribe(fn: () => void) {
+      listeners.add(fn);
+      return () => { listeners.delete(fn); };
+    },
+    get(): Lang {
+      if (memory) return memory;
+      try { return localStorage.getItem(key) === "en" ? "en" : "sq"; } catch { return "sq"; }
+    },
+    set(l: Lang) {
+      memory = l;
+      try { localStorage.setItem(key, l); } catch { /* mbetet deri sa të mbyllet faqja */ }
+      listeners.forEach((fn) => fn());
+    },
+  };
+}
+export const serverLang = (): Lang => "sq";
+const site = langStore("lang");
+
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("sq");
-
-  useEffect(() => {
-    const stored = localStorage.getItem("lang") as Lang | null;
-    if (stored === "sq" || stored === "en") {
-      setLangState(stored);
-    } else {
-      const browser = navigator.language.toLowerCase();
-      setLangState(browser.startsWith("sq") ? "sq" : "en");
-    }
-  }, []);
-
-  function setLang(l: Lang) {
-    setLangState(l);
-    localStorage.setItem("lang", l);
-  }
+  const lang = useSyncExternalStore(site.subscribe, site.get, serverLang);
+  const setLang = site.set;
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>

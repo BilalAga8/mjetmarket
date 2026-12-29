@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { CHECK, OFF, PARTS, QUIZ, STROKES, T, phase } from "@/lib/akademia/motori";
 import Quiz from "./Quiz";
 
@@ -14,7 +14,7 @@ const strokesAt = (angle: number) => OFF.map((_, i) => Math.floor(phase(angle, i
 const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function EngineLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = T[lang];
   const other = lang === "sq" ? "en" : "sq";
 
@@ -106,6 +106,7 @@ export default function EngineLesson() {
           </div>
 
           <div className="px-5 pt-1 pb-6 grid gap-3 content-center">
+            <ModelLangSwitch />
             <div className="grid grid-cols-4 gap-2">
               {strokes.map((k, i) => (
                 <button key={i} onClick={() => setCyl(i)} aria-pressed={cyl === i} aria-label={`${t.cyl} ${i + 1}: ${STROKES[k][lang][0]}`} style={{ background: STROKES[k].c }} className={`min-h-14 rounded-xl border-2 leading-tight ${cyl === i ? "border-white" : "border-transparent"}`}>

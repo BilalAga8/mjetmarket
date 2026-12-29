@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 import { FLUID_CHECK, FLUID_PARTS, FLUID_QUIZ, STATES, T3, fluidState } from "@/lib/akademia/vaji";
 import Quiz from "./Quiz";
@@ -16,7 +16,7 @@ const OIL_ICON = "M2 9h4l3 3h6l5-4 2 1-4 9H7L5 13H2zM10 12V9H7M21.5 13s1.5 2 0 3
 const TEMP_ICON = "M12 3a2 2 0 0 0-2 2v8a4 4 0 1 0 4 0V5a2 2 0 0 0-2-2zM14 6h4M14 9h3M2 20c1.5 1.3 3 1.3 4.5 0M17.5 20c1.5 1.3 3 1.3 4.5 0";
 
 export default function FluidLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = { ...T[lang], ...T3[lang] };
   const other = lang === "sq" ? "en" : "sq";
 
@@ -103,6 +103,7 @@ export default function FluidLesson() {
           </div>
 
           <div className="px-5 pt-1 pb-6 grid gap-3 content-center">
+            <ModelLangSwitch />
             <div aria-live="polite" className={`rounded-xl p-4 min-h-37 ${bad ? "bg-red-900" : "bg-gray-800"}`}>
               <h2 className="text-lg font-extrabold mb-1">{now[lang][0]}</h2>
               <p className="text-[15px] leading-relaxed text-gray-200">{now[lang][1]}</p>

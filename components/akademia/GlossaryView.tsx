@@ -2,14 +2,13 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
 import { FJALORTH } from "@/lib/akademia/kursi/fjalorth";
-import { K } from "./kursi";
+import { COURSE_LANG, K } from "./kursi";
 
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export default function GlossaryView() {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const sq = lang === "sq";
   const [find, setFind] = useState("");
   const rows = FJALORTH.filter((r) => plain(r.join(" ")).includes(plain(find.trim())));

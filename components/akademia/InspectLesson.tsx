@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 import { CARS, CHECK_QUIZ, LIST, POINTS, T10 } from "@/lib/akademia/kontrolli";
 import Quiz from "./Quiz";
@@ -20,7 +20,7 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
 
 /** Lista me kutiza; shenjat ruhen vetëm në këtë pajisje. */
 function Checklist() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = T10[lang];
   const [on, setOn] = useState<string[]>([]);
 
@@ -66,7 +66,7 @@ function Checklist() {
 }
 
 export default function InspectLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = { ...T[lang], ...T10[lang] };
 
   const [n, setN] = useState(0);
@@ -154,6 +154,7 @@ export default function InspectLesson() {
           </div>
 
           <div className="px-5 pt-3 pb-6 grid gap-3 content-center">
+            <ModelLangSwitch />
             <div>
               <p className="flex justify-between items-baseline gap-3"><b className="text-lg">{car[lang][0]}</b><b className="text-2xl">{money(car.price)}</b></p>
               <p className="text-[15px] text-gray-300">{car[lang][1]}</p>

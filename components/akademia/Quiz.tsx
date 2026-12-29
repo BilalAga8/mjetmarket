@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import { useLanguage } from "@/lib/lang";
+import { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 
 type Text = (string | string[])[];
 type Question = { ok: number; part: string; sq: Text; en: Text };
 
 export default function Quiz<Q extends Question>({ questions, label, onShow }: { questions: Q[]; label: string; onShow: (q: Q) => void }) {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = T[lang];
   const [n, setN] = useState(0);
   const [picks, setPicks] = useState<number[]>([]);
