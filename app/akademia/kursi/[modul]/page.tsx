@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ModuleView from "@/components/akademia/ModuleView";
-import { getModule, MODULES, outline } from "@/lib/akademia/kursi";
+import { getModule, models, MODULES, outline } from "@/lib/akademia/kursi";
 
 type Props = { params: Promise<{ modul: string }> };
 
@@ -14,5 +14,5 @@ export default async function ModulPage({ params }: Props) {
   const { modul } = await params;
   const i = MODULES.findIndex((m) => m.id === modul);
   if (i < 0) notFound();
-  return <ModuleView module={outline()[i]} n={i + 1} total={MODULES.length} models={MODULES[i].models} />;
+  return <ModuleView module={outline()[i]} n={i + 1} total={MODULES.length} models={models(MODULES[i])} />;
 }

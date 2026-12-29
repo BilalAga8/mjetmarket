@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useSyncExternalStore } from "react";
+import { createContext, useContext, useEffect, useSyncExternalStore } from "react";
 
 export type Lang = "sq" | "en";
 
@@ -325,6 +325,7 @@ const site = langStore("lang");
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const lang = useSyncExternalStore(site.subscribe, site.get, serverLang);
   const setLang = site.set;
+  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
 
   return (
     <LanguageContext.Provider value={{ lang, setLang, t: translations[lang] }}>

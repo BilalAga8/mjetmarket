@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ExamView from "@/components/akademia/ExamView";
-import { getModule, MODULES } from "@/lib/akademia/kursi";
+import { both, getModule, MODULES, moduleTitle } from "@/lib/akademia/kursi";
 
 export const metadata: Metadata = { title: "Provimi i modulit" };
 
@@ -9,5 +9,5 @@ export default async function ProvimPage({ params }: { params: Promise<{ modul: 
   const m = getModule((await params).modul);
   if (!m) notFound();
   const next = MODULES[MODULES.indexOf(m) + 1];
-  return <ExamView id={m.id} title={m.t} pool={m.lessons.flatMap((l) => l.quiz)} next={next ? { id: next.id, t: next.t } : null} all={MODULES.map((x) => x.id)} />;
+  return <ExamView id={m.id} title={moduleTitle(m)} pool={m.lessons.map(both).flatMap((l) => l.sq.quiz.map((q, i) => ({ sq: q, en: l.en.quiz[i] })))} next={next ? { id: next.id, t: moduleTitle(next) } : null} all={MODULES.map((x) => x.id)} />;
 }

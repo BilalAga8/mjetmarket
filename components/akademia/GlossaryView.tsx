@@ -1,14 +1,15 @@
 "use client";
 
+import { useLanguage } from "@/lib/lang";
 import { useState } from "react";
 import Link from "next/link";
 import { FJALORTH } from "@/lib/akademia/kursi/fjalorth";
-import { COURSE_LANG, K } from "./kursi";
+import { K } from "./kursi";
 
 const plain = (s: string) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export default function GlossaryView() {
-  const lang = COURSE_LANG;
+  const { lang } = useLanguage();
   const sq = lang === "sq";
   const [find, setFind] = useState("");
   const rows = FJALORTH.filter((r) => plain(r.join(" ")).includes(plain(find.trim())));
@@ -20,10 +21,10 @@ export default function GlossaryView() {
       <label className="block mt-6 font-bold" htmlFor="kerko-fjale">{sq ? "Kërko një fjalë" : "Search a word"}</label>
       <input id="kerko-fjale" value={find} onChange={(e) => setFind(e.target.value)} className="mt-1.5 w-full min-h-13 px-4 rounded-xl border-2 border-gray-300 focus:border-green-700 outline-none text-base" />
       <ul className="mt-5 border-y border-gray-200 divide-y divide-gray-200">
-        {rows.map(([a, b, c, d]) => (
+        {rows.map(([a, b, c, d, e]) => (
           <li key={a} className="py-3.5 leading-relaxed">
-            <p><strong className="text-lg">{a}</strong> <span lang="en" className="text-gray-600">{c}</span></p>
-            <p className="text-gray-700">{d}</p>
+            <p><strong className="text-lg">{sq ? a : c}</strong> <span lang={sq ? "en" : "sq"} className="text-gray-600">{sq ? c : a}</span></p>
+            <p className="text-gray-700">{sq ? d : e}</p>
             <p className="text-sm text-gray-600">{sq ? "Në punishte" : "In the workshop"}: {b}</p>
           </li>
         ))}

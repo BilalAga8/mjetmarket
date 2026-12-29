@@ -1,10 +1,11 @@
 "use client";
 
+import { useLanguage } from "@/lib/lang";
 import { useState } from "react";
 import Link from "next/link";
 import { PASS, useProgress } from "@/lib/akademia/progress";
-import type { Q } from "@/lib/akademia/kursi/types";
-import { COURSE_LANG, K, MAIN, SIDE } from "./kursi";
+import type { Both, Q } from "@/lib/akademia/kursi/types";
+import { K, MAIN, SIDE } from "./kursi";
 
 const COUNT = 10;
 function shuffle<X>(list: X[]): X[] {
@@ -12,24 +13,24 @@ function shuffle<X>(list: X[]): X[] {
   for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
   return a;
 }
-const deal = (pool: Q[]): Q[] => shuffle(pool).slice(0, COUNT).map(([text, options, ok, why]) => {
-  const mixed = shuffle(options);
-  return [text, mixed, mixed.indexOf(options[ok]), why];
-});
+// Ruhet radha, jo teksti, që provimi të vazhdojë edhe kur ndërrohet gjuha
+type Card = { q: Both<Q>; order: number[] };
+const deal = (pool: Both<Q>[]): Card[] => shuffle(pool).slice(0, COUNT).map((q) => ({ q, order: shuffle(q.sq[1].map((_, i) => i)) }));
 
-export default function ExamView({ id, title, pool, next, all }: { id: string; title: string; pool: Q[]; next: { id: string; t: string } | null; all: string[] }) {
-  const lang = COURSE_LANG;
+export default function ExamView({ id, title, pool, next, all }: { id: string; title: Both<string>; pool: Both<Q>[]; next: { id: string; t: Both<string> } | null; all: string[] }) {
+  const { lang } = useLanguage();
   const t = K[lang];
   const { save, progress } = useProgress();
-  const [qs, setQs] = useState<Q[]>([]);
+  const [cards, setCards] = useState<Card[]>([]);
+  const qs = cards.map(({ q, order }): Q => [q[lang][0], order.map((i) => q[lang][1][i]), order.indexOf(q[lang][2]), q[lang][3]]);
   const [picks, setPicks] = useState<number[]>([]);
   const [pick, setPick] = useState<number | null>(null);
   const [state, setState] = useState<"" | "saving" | "err">("");
   const box = "max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-4 text-gray-900";
-  const back = <Link href={`/akademia/kursi/${id}`} className="inline-flex items-center min-h-11 font-semibold text-green-700">← {title}</Link>;
+  const back = <Link href={`/akademia/kursi/${id}`} className="inline-flex items-center min-h-11 font-semibold text-green-700">← {title[lang]}</Link>;
   const score = qs.length ? Math.round((picks.filter((p, i) => p === qs[i][2]).length / qs.length) * 100) : 0;
 
-  function begin() { setQs(deal(pool)); setPicks([]); setPick(null); setState(""); }
+  function begin() { setCards(deal(pool)); setPicks([]); setPick(null); setState(""); }
 
   async function store(value: number) {
     setState("saving");
@@ -75,7 +76,7 @@ export default function ExamView({ id, title, pool, next, all }: { id: string; t
           </>
         )}
         <div className="flex flex-wrap gap-2.5 mt-2">
-          {ok && next && <Link className={MAIN} prefetch={false} href={`/akademia/kursi/${next.id}`}>{t.nextM}: {next.t}</Link>}
+          {ok && next && <Link className={MAIN} prefetch={false} href={`/akademia/kursi/${next.id}`}>{t.nextM}: {next.t[lang]}</Link>}
           {ok && progress.c && <Link className={MAIN} prefetch={false} href="/akademia/certifikata">{t.cert}</Link>}
           <button className={ok ? SIDE : MAIN} onClick={begin}>{t.again}</button>
         </div>

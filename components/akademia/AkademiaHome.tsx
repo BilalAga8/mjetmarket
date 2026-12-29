@@ -1,9 +1,10 @@
 "use client";
 
+import { useLanguage } from "@/lib/lang";
 import Link from "next/link";
 import { PASS, useProgress } from "@/lib/akademia/progress";
 import type { Outline } from "@/lib/akademia/kursi";
-import { COURSE_LANG, K, MAIN, SIDE } from "./kursi";
+import { K, MAIN, SIDE } from "./kursi";
 import StoryIntro from "./StoryIntro";
 
 const MODELS = [
@@ -29,7 +30,7 @@ const TEXT = {
   },
   en: {
     name: "MjetMarket Academy", title: "Learn car mechanics",
-    lead: "A course for people who want to become mechanics: how each system works, where it wears, how to measure it and how to repair it step by step. Lessons are in Albanian for now.",
+    lead: "A course for people who want to become mechanics: how each system works, where it wears, how to measure it and how to repair it step by step.",
     login: "Sign in to start", start: "Start the course", cont: "Continue the course", free: "Free. You only need a MjetMarket account.",
     list: "Programme", lessons: "lessons", exam: "and an exam", done: "lessons done", models: "3D models", modelsP: "Turn them with your finger, tap the parts and try the faults.",
     gloss: "Albanian–English glossary", cert: "Certificate of completion",
@@ -37,7 +38,7 @@ const TEXT = {
 };
 
 export default function AkademiaHome({ modules }: { modules: Outline[] }) {
-  const lang = COURSE_LANG;
+  const { lang } = useLanguage();
   const t = TEXT[lang];
   const { progress, status } = useProgress();
   const all = modules.flatMap((m) => m.lessons.map((l) => ({ m: m.id, l: l.id })));
@@ -73,8 +74,8 @@ export default function AkademiaHome({ modules }: { modules: Outline[] }) {
                 <Link href={`/akademia/kursi/${m.id}`} prefetch={false} className="flex gap-3 py-5 hover:bg-gray-50 transition-colors">
                   <span className="shrink-0 w-9 text-2xl font-extrabold text-green-700 tabular-nums">{passed ? "✓" : i + 1}</span>
                   <span className="min-w-0">
-                    <span className="block text-lg font-bold">{lang === "sq" ? m.t : m.en}</span>
-                    {lang === "sq" && <span className="block text-gray-700 leading-relaxed">{m.d}</span>}
+                    <span className="block text-lg font-bold">{m.t[lang]}</span>
+                    <span className="block text-gray-700 leading-relaxed">{m.d[lang]}</span>
                     <span className="block text-sm text-gray-600 mt-1">{n ? `${n} / ${m.lessons.length} ${t.done}` : `${m.lessons.length} ${t.lessons} ${t.exam}`}</span>
                   </span>
                 </Link>
