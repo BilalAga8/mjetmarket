@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { useLanguage } from "@/lib/lang";
 
 const GAP = 1000; // largësia mes ndalesave në vizatim
@@ -9,7 +8,7 @@ const SKY = ["#f4b58a", "#9fd3e6", "#9fd3e6", "#b4d9e2", "#f0a566"];
 
 const TEXT = {
   sq: {
-    kicker: "Histori e vërtetë", next: "Vazhdo rrugën", back: "Kthehu", skip: "Kalo te kursi", start: "Fillo kapitullin 1",
+    kicker: "Histori e vërtetë", next: "Vazhdo rrugën", back: "Kthehu", skip: "Kalo te kursi", start: "Shiko kursin",
     alt: "Vizatim i makinës së parë me tre rrota, me Bertha Benz dhe dy djemtë e saj në rrugë",
     stops: [
       ["Në gusht 1888, një grua mori makinën e burrit pa i thënë.", "Bertha Benz u nis në agim nga Mannheimi, me dy djemtë e saj. Donte të shkonte te e ëma, në një qytet tjetër. Askush nuk kishte bërë ende një rrugë kaq të gjatë me makinë."],
@@ -20,7 +19,7 @@ const TEXT = {
     ],
   },
   en: {
-    kicker: "A true story", next: "Keep driving", back: "Back", skip: "Go to the course", start: "Start chapter 1",
+    kicker: "A true story", next: "Keep driving", back: "Back", skip: "Go to the course", start: "See the course",
     alt: "Drawing of the first three-wheeled car on the road, with Bertha Benz and her two sons",
     stops: [
       ["In August 1888, a woman took her husband's car without telling him.", "Bertha Benz left Mannheim at dawn with her two sons. She wanted to visit her mother in another town. Nobody had ever driven a car that far."],
@@ -162,7 +161,7 @@ export default function StoryIntro() {
           {stop < last ? (
             <button onClick={() => setStop(stop + 1)} className="min-h-13 px-6 rounded-xl bg-green-500 hover:bg-green-400 text-green-950 font-bold transition-colors">{t.next}</button>
           ) : (
-            <Link href="/akademia/makina" className="min-h-13 px-6 rounded-xl bg-green-500 hover:bg-green-400 text-green-950 font-bold transition-colors grid place-items-center">{t.start}</Link>
+            <a href="#kursi" className="min-h-13 px-6 rounded-xl bg-green-500 hover:bg-green-400 text-green-950 font-bold transition-colors grid place-items-center">{t.start}</a>
           )}
           {stop > 0 && <button onClick={() => setStop(stop - 1)} className="min-h-13 px-4 rounded-xl border border-gray-600 font-semibold">{t.back}</button>}
           <a href="#kursi" className="min-h-13 px-3 grid place-items-center text-gray-300 underline underline-offset-4">{t.skip}</a>

@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/supabase-browser";
 import { registerWithoutEmail } from "@/app/auth/register-action";
+import { NEXT_COOKIE, safeNext } from "@/lib/next-path";
 import { authErrorText, isEmailSendError, isUnconfirmed } from "@/lib/auth-errors";
 
 export default function LoginPage() {
@@ -48,12 +49,15 @@ export default function LoginPage() {
       setLoading(false);
       return;
     }
-    router.push("/profili");
+    router.push(safeNext(new URLSearchParams(window.location.search).get("next")) ?? "/profili");
     router.refresh();
   }
 
   async function handleRegister(e: { preventDefault(): void }) {
     e.preventDefault();
+    // Pas konfirmimit të emailit kthehet te mësimi që donte të hapte
+    const next = safeNext(new URLSearchParams(window.location.search).get("next"));
+    if (next) document.cookie = `${NEXT_COOKIE}=${encodeURIComponent(next)}; path=/; max-age=86400; samesite=lax`;
     setLoading(true);
     setError("");
     const supabase = createClient();

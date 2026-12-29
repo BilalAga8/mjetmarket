@@ -151,7 +151,7 @@ export default function Navbar() {
       )}
 
       {/* Mobile Side Drawer */}
-      <div className={`md:hidden fixed top-0 left-0 h-full w-72 bg-white z-50 shadow-2xl flex flex-col transition-transform duration-300 ease-in-out ${open ? "translate-x-0" : "-translate-x-full"}`}>
+      <div className={`md:hidden fixed top-0 left-0 h-full w-72 bg-white z-50 flex flex-col transition-transform duration-300 ease-in-out ${open ? "translate-x-0 shadow-2xl" : "-translate-x-full"}`}>
         {/* Drawer Header */}
         <div className="flex items-center justify-between px-4 h-16 border-b border-gray-100 shrink-0">
           <Link href="/" onClick={() => setOpen(false)} className="flex items-center gap-2">
