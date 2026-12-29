@@ -180,10 +180,10 @@ export default function CarBrowser({ cars }: { readonly cars: Vehicle[] }) {
       <div className="px-4 sm:px-14 pb-8">
         <Link href="/akademia" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-gray-900 text-white px-5 py-5 hover:bg-gray-800 transition-colors">
           <span>
-            <span className="block text-lg font-extrabold">Shiko motorin nga brenda, në 3D</span>
-            <span className="block text-sm text-gray-300">Akademia MjetMarket: mëso çfarë të kontrollosh para se të blesh.</span>
+            <span className="block text-lg font-extrabold">Mëso mekanikën e makinës</span>
+            <span className="block text-sm text-gray-300">Kurs me 11 module: riparim, matje, diagnostikim dhe modele 3D.</span>
           </span>
-          <span className="rounded-xl bg-green-500 text-green-950 text-sm font-bold px-4 py-2.5">Provoje falas</span>
+          <span className="rounded-xl bg-green-500 text-green-950 text-sm font-bold px-4 py-2.5">Shiko kursin</span>
         </Link>
       </div>
 

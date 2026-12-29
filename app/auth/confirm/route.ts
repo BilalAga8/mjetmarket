@@ -1,5 +1,6 @@
 import { type EmailOtpType } from "@supabase/supabase-js";
 import { type NextRequest, NextResponse } from "next/server";
+import { NEXT_COOKIE, safeNext } from "@/lib/next-path";
 import { createClient } from "@/lib/supabase-server";
 
 export async function GET(request: NextRequest) {
@@ -11,8 +12,10 @@ export async function GET(request: NextRequest) {
     const supabase = await createClient();
     const { error } = await supabase.auth.verifyOtp({ token_hash, type });
     if (!error) {
-      const next = type === "recovery" ? "/auth/reset-password" : "/profili";
-      return NextResponse.redirect(`${origin}${next}`);
+      const next = type === "recovery" ? "/auth/reset-password" : safeNext(request.cookies.get(NEXT_COOKIE)?.value) ?? "/profili";
+      const response = NextResponse.redirect(`${origin}${next}`);
+      if (type !== "recovery") response.cookies.delete(NEXT_COOKIE);
+      return response;
     }
   }
 
