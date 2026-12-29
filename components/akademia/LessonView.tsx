@@ -31,6 +31,7 @@ export default function LessonView({ lesson, module: m, n, total, next }: Props)
   const { progress, save, status } = useProgress();
   const [state, setState] = useState<"" | "saving" | "err">("");
   const isDone = progress.d.includes(l.id);
+  const [ticked, setTicked] = useState(false);
   const h2 = "text-2xl font-extrabold tracking-tight mb-3";
 
   async function finish() {
@@ -39,12 +40,34 @@ export default function LessonView({ lesson, module: m, n, total, next }: Props)
     setState(ok ? "" : "err");
   }
 
+  async function agree() {
+    setState("saving");
+    const ok = await save((p) => ({ ...p, a: p.a ?? new Date().toISOString() })).catch(() => false);
+    setState(ok ? "" : "err");
+  }
+
+  if (!progress.a) return (
+    <section className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-5 text-gray-900 min-h-[60svh] content-start">
+      <p className="text-gray-600 text-[15px]">{t.lesson} {n} {t.of} {total}: {l.t}</p>
+      {status === "in" && (
+        <>
+          <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight">{t.agreeT}</h1>
+          <p className="text-lg text-gray-700 leading-relaxed">{t.note}</p>
+          <label className="flex gap-3 items-start min-h-11 font-bold leading-snug cursor-pointer"><input type="checkbox" checked={ticked} onChange={(e) => setTicked(e.target.checked)} className="mt-0.5 w-6 h-6 shrink-0 accent-green-700" />{t.agree}</label>
+          <div><button className={MAIN} disabled={!ticked || state === "saving"} onClick={agree}>{state === "saving" ? t.saving : t.go}</button></div>
+          <p aria-live="polite" className="text-red-700">{state === "err" && t.err}</p>
+        </>
+      )}
+    </section>
+  );
+
   return (
     <article className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-10 text-gray-900 [&_li]:leading-relaxed">
       <header>
         <Link href={`/akademia/kursi/${m.id}`} className="inline-flex items-center min-h-11 font-semibold text-green-700">← {t.module} {m.n}: {m.t[lang]}</Link>
         <p className="text-gray-600 text-[15px] mt-1">{t.lesson} {n} {t.of} {total} · {t.level[l.level]}</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mt-1 text-balance">{l.t}</h1>
+        <p className="mt-2 text-sm text-gray-600">{t.short}</p>
         <p className="mt-3 text-lg text-gray-700 leading-relaxed"><strong>{t.goal}:</strong> {l.goal}</p>
       </header>
 

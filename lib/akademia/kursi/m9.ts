@@ -31,7 +31,7 @@ export const m9: Module = {
       "Poshtë makinës vetëm me mbështetëse ose ashensor të bllokuar. Prova në rrugë bëhet vetëm nëse frenat dhe drejtimi e kaluan kontrollin.",
       "Radha e inspektimit", ["Lexo kodet dhe shëno dritat e kroskotit.", "Kontrollo dritat, xhamat, fshirëset dhe borinë.", "Nën kapak: lëngjet, rripat, tubat, bateria.", "Ngrije: rrjedhje, shkarkim, goma, semiakse, ndryshk.", "Rrotat: thellësi, DOT, pastiqe, disqe, lojë.", "Provo në rrugë: frena, drejtim, kambio, zhurma.", "Lexo kodet përsëri.", "Plotëso raportin me tri ngjyra."],
       "Gjen pastiqe 4 mm. Çfarë ngjyre u jep dhe çfarë i thua klientit?", "Të verdhë. Thuaji masën, kufirin 3 mm dhe që t'i planifikojë së shpejti. Mos e frikëso për të shitur punën.",
-      "Bëj inspektimin e plotë të një makine dhe shkruaj raportin me tri ngjyra.",
+      "Bëj raportin me tri ngjyra për këtë rast: pastiqe 2 mm, goma 4 mm, fshirëse të vjetra, kryq me lojë.",
       [["Kur përdoret ngjyra e kuqe?", ["Për çdo pjesë të vjetër", "Për siguri ose dëm të afërt", "Për të shitur më shumë"], 1, "Nëse gjithçka është e kuqe, klienti nuk beson asgjë."],
         ["Pse lexohen kodet edhe pas provës në rrugë?", ["Disa defekte dalin vetëm në lëvizje", "Për të kaluar kohën", "Për të mbushur baterinë"], 0, "Kushtet e kodit shpesh plotësohen vetëm në rrugë."],
         ["Kur nuk bëhet prova në rrugë?", ["Kur bie shi", "Kur makina është e papastër", "Kur frenat ose drejtimi nuk e kaluan kontrollin"], 2, "Fillimisht siguria."]]),

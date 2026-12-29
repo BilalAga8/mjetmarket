@@ -30,7 +30,7 @@ export const m11: Module = {
       "Para provës në rrugë: frenat, gomat, drejtimi, siguracioni dhe leja e pronarit.",
       "Inspektimi i plotë para blerjes", ["Dokumentet dhe VIN.", "Karroceria me matës boje, ndryshku dhe shenjat e ujit.", "Motori i ftohtë: lëngjet, ndezja, tymi.", "Kodet në të gjitha modulet dhe testet gati.", "Poshtë: rrjedhje, shasi, semiakse, shkarkim.", "Rrotat: frena, goma, lojë.", "Prova në rrugë dhe kodet përsëri.", "Llogarit riparimet e afërta.", "Shkruaj raportin me foto dhe shpjegoja klientit."],
       "Makina kushton 7.500 €. Gjen disqe e pastiqe (250 €), rrip pa faturë (450 €) dhe dy goma (160 €). Çfarë i thua klientit?", "Riparime të afërta: 860 €. Asnjë nuk është arsye për t'u larguar, por çmimi duhet diskutuar mbi këtë bazë. Shifrat këtu janë shembull.",
-      "Bëj një inspektim të plotë te një makinë e njohur dhe shkruaj raportin me tri pjesë dhe koston.",
+      "Shkruaj raportin me tri pjesë dhe koston për makinën e rastit më sipër.",
       [["Motori është i ngrohtë kur mbërrin. Çfarë mendon?", ["Shitësi është i sjellshëm", "Mund të fshihet ndezja e ftohtë", "Asgjë"], 1, "Kërko ta shohësh përsëri të ftohtë."],
         ["Sa duhet të zgjasë prova në rrugë?", ["2 minuta", "5 minuta", "20–30 minuta"], 2, "Shumë defekte dalin vetëm kur gjithçka nxehet."],
         ["Kush vendos nëse blihet makina?", ["Klienti, me raportin tënd", "Mekaniku", "Shitësi"], 0, "Ti jep faktet dhe koston."],

@@ -16,7 +16,7 @@ export const m8: Module = {
       "Gazi ngrin lëkurën dhe sytë. Lëshimi në ajër është i ndaluar në BE dhe në shumë vende; punën me gaz e bën vetëm personi i certifikuar, me stacion. Mos përdor oksigjen ose ajër për provë presioni.",
       "Nuk ftoh: radha e kontrollit", ["Kontrollo filtrin e kabinës dhe rrymën e ajrit.", "Mat temperaturën te grila: zakonisht 4–10 °C në ditë normale.", "Shiko nëse kompresori dhe ventilatori ndizen.", "Lexo kodet dhe presionin me aparat.", "I certifikuari lidh stacionin, mbledh gazin dhe e peshon.", "Nëse mungon, bëhet provë me azot dhe gjendet rrjedhja.", "Ndërrohet pjesa, guarnicionet dhe filtri tharës.", "Vakum të paktën 30 minuta, pastaj mbushje me sasinë e etiketës, në gramë."],
       "Klienti e mbush AC çdo pranverë. Çfarë i thua?", "Sistemi rrjedh. Kërko rrjedhjen me azot ose UV, zakonisht te kondensatori ose guarnicionet, dhe riparoje para mbushjes.",
-      "Gjej etiketën e AC nën kapak: lloji i gazit dhe sasia në gramë.",
+      "Vizato ciklin: kompresori, kondensatori, valvula, avulluesi. Shëno ku gazi është i nxehtë dhe ku i ftohtë.",
       [["Mungon gjysma e gazit. Çfarë bën?", ["E mbush dhe mbaron", "Kërkon rrjedhjen", "Ndërron motorin"], 1, "Sistemi është i mbyllur. Gazi ka dalë diku."],
         ["Ftoh në rrugë, por jo në vend. Dyshon:", ["Ventilatorin", "Kandelen", "Gomën"], 0, "Në rrugë ajri kalon vetë te kondensatori."],
         ["A mund të përzihen R134a dhe R1234yf?", ["Po", "Vetëm në dimër", "Jo"], 2, "Kanë veti, lidhje dhe procedura të ndryshme."]]),

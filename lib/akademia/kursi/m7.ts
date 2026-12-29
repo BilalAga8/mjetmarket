@@ -15,7 +15,7 @@ export const m7: Module = {
       "Kabllot portokalli kanë zakonisht 200–800 V. Ky tension vret. Mos i prek, mos i shkëput dhe mos i la me presion.",
       "Kontrolle që mund të bëjë çdo mekanik", ["Shiko me sy kabllot portokalli për dëmtime, pa i prekur.", "Provo baterinë 12 V si në çdo makinë.", "Lexo kodet dhe SOH me aparat.", "Kontrollo nivelin dhe normën e lëngut ftohës të baterisë.", "Pastro filtrin e ajrit të baterisë, nëse ka.", "Pastro dhe lyej udhëzuesit e pincave.", "Kontrollo gomat: pesha i konsumon më shpejt."],
       "Një elektrike nuk ndizet, ekrani është i zi, dhe pronari thotë se e karikoi mbrëmë. Çfarë kontrollon?", "Baterinë 12 V. Ajo ushqen kompjuterët që lidhin baterinë e madhe. Është shkaku më i shpeshtë dhe i lirë.",
-      "Gjej te një hibrid ose elektrike kabllot portokalli dhe etiketat paralajmëruese. Vetëm me sy.",
+      "Gjej në internet fletën e shpëtimit (rescue sheet) të një hibridi dhe shiko ku kalojnë kabllot portokalli.",
       [["Çfarë e mbush baterinë 12 V te një elektrike?", ["Konvertitori DC-DC", "Alternatori", "Dinamoja e rrotës"], 0, "Ai ul tensionin e baterisë së madhe."],
         ["Çfarë ngjyre kanë kabllot e tensionit të lartë?", ["Blu", "Portokalli", "Jeshile"], 1, "Portokallia përdoret nga prodhuesit si shenjë rreziku."],
         ["Pse ndryshken frenat te elektriket?", ["Janë plastike", "Lahen shpesh", "Motori bën pjesën më të madhe të frenimit"], 2, "Disqet fërkohen më rrallë dhe ndryshku mbetet."]]),

@@ -23,14 +23,14 @@ const MODELS = [
 const TEXT = {
   sq: {
     name: "Akademia MjetMarket", title: "Mëso mekanikën e makinës",
-    lead: "Kurs për ata që duan të bëhen mekanikë: si punon çdo sistem, ku konsumohet, si matet dhe si riparohet hap pas hapi.",
+    lead: "Kurs teorik online për ata që duan të njohin zanatin e mekanikut: si punon çdo sistem, ku konsumohet, si matet dhe si e riparon mekaniku.",
     login: "Hyr për të filluar", start: "Fillo kursin", cont: "Vazhdo kursin", free: "Falas. Duhet vetëm një llogari MjetMarket.",
     list: "Programi", lessons: "mësime", exam: "dhe provim", done: "mësime të kryera", models: "Modelet 3D", modelsP: "Rrotulloji me gisht, prek pjesët dhe provo defektet.",
     gloss: "Fjalorthi shqip–anglisht", cert: "Certifikata e përfundimit",
   },
   en: {
     name: "MjetMarket Academy", title: "Learn car mechanics",
-    lead: "A course for people who want to become mechanics: how each system works, where it wears, how to measure it and how to repair it step by step.",
+    lead: "An online theory course for people who want to learn the mechanic's trade: how each system works, where it wears, how it is measured and how a mechanic repairs it.",
     login: "Sign in to start", start: "Start the course", cont: "Continue the course", free: "Free. You only need a MjetMarket account.",
     list: "Programme", lessons: "lessons", exam: "and an exam", done: "lessons done", models: "3D models", modelsP: "Turn them with your finger, tap the parts and try the faults.",
     gloss: "Albanian–English glossary", cert: "Certificate of completion",

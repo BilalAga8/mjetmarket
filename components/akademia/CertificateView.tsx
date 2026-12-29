@@ -34,9 +34,9 @@ export default function CertificateView({ modules }: { modules: { id: string; t:
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight mt-6 text-balance">{sq ? "Certifikatë përfundimi" : "Certificate of completion"}</h1>
         <p className="mt-6 text-gray-700">{sq ? "I jepet" : "Awarded to"}</p>
         <p className="text-2xl sm:text-3xl font-extrabold mt-1">{name || (sq ? "Nxënësit" : "Student")}</p>
-        <p className="mt-6 text-gray-700 leading-relaxed">{sq ? `për përfundimin e kursit online të mekanikës së makinave, me ${modules.length} module dhe rezultat mesatar ${avg}% në provime.` : `for completing the online car mechanics course, with ${modules.length} modules and an average exam score of ${avg}%.`}</p>
+        <p className="mt-6 text-gray-700 leading-relaxed">{sq ? `për përfundimin e kursit teorik online të mekanikës së makinave, me ${modules.length} module dhe rezultat mesatar ${avg}% në provime.` : `for completing the online theory course in car mechanics, with ${modules.length} modules and an average exam score of ${avg}%.`}</p>
         <p className="mt-6 font-bold">{progress.c?.split("-").reverse().join(".")}</p>
-        <p className="mt-6 text-sm text-gray-600 leading-relaxed">{sq ? "Vërteton përfundimin e një kursi online. Nuk është licencë profesionale dhe nuk zëvendëson trajnimin praktik ose certifikimin për tension të lartë dhe gaz kondicioneri." : "Confirms completion of an online course. It is not a professional licence and does not replace practical training or certification for high voltage and air-conditioning gas."}</p>
+        <p className="mt-6 text-sm text-gray-600 leading-relaxed">{sq ? "Vërteton përfundimin e një kursi teorik online. Nuk është licencë profesionale dhe nuk vërteton aftësi praktike. Nuk zëvendëson trajnimin praktik ose certifikimin për tension të lartë dhe gaz kondicioneri." : "Confirms completion of an online theory course. It is not a professional licence and does not certify practical skills. It does not replace practical training or certification for high voltage and air-conditioning gas."}</p>
       </div>
       <button className={`${MAIN} mt-6`} onClick={() => window.print()}>{sq ? "Printo ose ruaje si PDF" : "Print or save as PDF"}</button>
     </div>

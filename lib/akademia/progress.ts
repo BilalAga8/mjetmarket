@@ -4,13 +4,13 @@ import { useCallback, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase-browser";
 
 export const PASS = 80;
-/** d: mësimet e kryera, p: rezultati më i mirë i çdo provimi në %, c: data e përfundimit */
-export type Progress = { d: string[]; p: Record<string, number>; c?: string };
+/** d: mësimet e kryera, p: rezultati më i mirë i çdo provimi në %, c: data e përfundimit, a: kur e pranoi që kursi është teorik */
+export type Progress = { d: string[]; p: Record<string, number>; c?: string; a?: string };
 const EMPTY: Progress = { d: [], p: {} };
 
 const read = (raw: unknown): Progress => {
   const v = raw as Partial<Progress> | undefined;
-  return { d: Array.isArray(v?.d) ? v.d : [], p: v?.p && typeof v.p === "object" ? v.p : {}, c: v?.c };
+  return { d: Array.isArray(v?.d) ? v.d : [], p: v?.p && typeof v.p === "object" ? v.p : {}, c: v?.c, a: v?.a };
 };
 
 /** Progresi ruhet te llogaria, ndaj nxënësi e gjen edhe në një telefon tjetër. */
