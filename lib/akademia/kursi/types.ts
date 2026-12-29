@@ -15,3 +15,6 @@ export const L = (
   id: string, t: string, level: Level, goal: string, how: string[], wear: Wear[], tools: string[], safe: string,
   fixT: string, fix: string[], caseQ: string, caseA: string, task: string, quiz: Q[],
 ): Lesson => ({ id, t, level, goal, how, wear, tools, safe, fixT, fix, caseQ, caseA, task, quiz });
+
+/** I njëjti tekst në të dyja gjuhët e faqes. */
+export type Both<X> = { sq: X; en: X };

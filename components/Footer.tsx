@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useLanguage } from "@/lib/lang";
 
 export default function Footer() {
+  const { lang, t } = useLanguage();
+  const sq = lang === "sq";
   return (
     <footer className="bg-gray-50 text-gray-500 mt-16 border-t border-gray-200">
       <div className="max-w-7xl mx-auto px-4 sm:px-14 py-12">
@@ -22,28 +27,28 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm leading-relaxed max-w-xs text-gray-500">
-              Platforma numër 1 për blerjen dhe shitjen e makinave të përdorura dhe të reja në Shqipëri.
+              {sq ? "Platforma numër 1 për blerjen dhe shitjen e makinave të përdorura dhe të reja në Shqipëri." : "The number 1 platform for buying and selling used and new cars in Albania."}
             </p>
           </div>
 
           {/* Links */}
           <div>
-            <h3 className="text-gray-900 font-semibold mb-4 text-sm uppercase tracking-wide">Navigim</h3>
+            <h3 className="text-gray-900 font-semibold mb-4 text-sm uppercase tracking-wide">{sq ? "Navigim" : "Navigation"}</h3>
             <ul className="space-y-2.5 text-sm">
-              <li><Link href="/" className="hover:text-gray-900 transition-colors">Kreu</Link></li>
-              <li><Link href="/kerko" className="hover:text-gray-900 transition-colors">Kërko Makina</Link></li>
-              <li><Link href="/pjese-kembimi" className="hover:text-gray-900 transition-colors">Pjesë Këmbimi</Link></li>
-              <li><Link href="/shto-mjet" className="hover:text-gray-900 transition-colors">Shto Njoftim</Link></li>
-              <li><Link href="/akademia" className="hover:text-gray-900 transition-colors">Akademia</Link></li>
+              <li><Link href="/" className="hover:text-gray-900 transition-colors">{t.nav.home}</Link></li>
+              <li><Link href="/kerko" className="hover:text-gray-900 transition-colors">{t.nav.search}</Link></li>
+              <li><Link href="/pjese-kembimi" className="hover:text-gray-900 transition-colors">{t.nav.parts}</Link></li>
+              <li><Link href="/shto-mjet" className="hover:text-gray-900 transition-colors">{sq ? "Shto Njoftim" : "Add Listing"}</Link></li>
+              <li><Link href="/akademia" className="hover:text-gray-900 transition-colors">{t.nav.academy}</Link></li>
               <li><Link href="/blog" className="hover:text-gray-900 transition-colors">Blog</Link></li>
               <li><Link href="/faq" className="hover:text-gray-900 transition-colors">FAQ</Link></li>
-              <li><Link href="/kontakti" className="hover:text-gray-900 transition-colors">Kontakt</Link></li>
+              <li><Link href="/kontakti" className="hover:text-gray-900 transition-colors">{t.nav.contact}</Link></li>
             </ul>
           </div>
 
           {/* Contact */}
           <div>
-            <h3 className="text-gray-900 font-semibold mb-4 text-sm uppercase tracking-wide">Kontakt</h3>
+            <h3 className="text-gray-900 font-semibold mb-4 text-sm uppercase tracking-wide">{t.nav.contact}</h3>
             <ul className="space-y-2.5 text-sm">
               <li className="flex items-center gap-2">
                 <span className="text-green-500">✉</span> info@shitetmakina.al
@@ -52,7 +57,7 @@ export default function Footer() {
                 <span className="text-green-500">✆</span> +355 69 000 0000
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-green-500">⌖</span> Tiranë, Shqipëri
+                <span className="text-green-500">⌖</span> {sq ? "Tiranë, Shqipëri" : "Tirana, Albania"}
               </li>
             </ul>
           </div>
@@ -60,10 +65,10 @@ export default function Footer() {
         </div>
 
         <div className="border-t border-gray-200 mt-10 pt-6 flex flex-col md:flex-row items-center justify-between gap-2 text-xs text-gray-400">
-          <span>© {new Date().getFullYear()} MjetMarket. Të gjitha të drejtat e rezervuara.</span>
+          <span>© {new Date().getFullYear()} MjetMarket. {sq ? "Të gjitha të drejtat e rezervuara." : "All rights reserved."}</span>
           <div className="flex gap-4">
-            <Link href="/privatesia" className="hover:text-gray-900 transition-colors">Politika e Privatësisë</Link>
-            <Link href="/kushtet" className="hover:text-gray-900 transition-colors">Kushtet e Përdorimit</Link>
+            <Link href="/privatesia" className="hover:text-gray-900 transition-colors">{sq ? "Politika e Privatësisë" : "Privacy Policy"}</Link>
+            <Link href="/kushtet" className="hover:text-gray-900 transition-colors">{sq ? "Kushtet e Përdorimit" : "Terms of Use"}</Link>
           </div>
         </div>
       </div>

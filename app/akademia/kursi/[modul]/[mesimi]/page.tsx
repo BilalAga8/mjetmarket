@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import LessonView from "@/components/akademia/LessonView";
-import { getModule, MODULES } from "@/lib/akademia/kursi";
+import { both, getModule, models, MODULES, moduleTitle, title } from "@/lib/akademia/kursi";
 
 type Props = { params: Promise<{ modul: string; mesimi: string }> };
 
@@ -19,9 +19,9 @@ export default async function MesimiPage({ params }: Props) {
   const next = m.lessons[i + 1];
   return (
     <LessonView
-      key={mesimi} lesson={m.lessons[i]} n={i + 1} total={m.lessons.length}
-      module={{ id: m.id, t: m.t, n: MODULES.indexOf(m) + 1, models: m.models }}
-      next={next ? { id: next.id, t: next.t } : null}
+      key={mesimi} lesson={both(m.lessons[i])} n={i + 1} total={m.lessons.length}
+      module={{ id: m.id, t: moduleTitle(m), n: MODULES.indexOf(m) + 1, models: models(m) }}
+      next={next ? { id: next.id, t: title(next) } : null}
     />
   );
 }

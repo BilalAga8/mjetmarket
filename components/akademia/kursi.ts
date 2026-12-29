@@ -1,14 +1,9 @@
-import type { Lang } from "@/lib/lang";
-
-/** Mësimet janë vetëm shqip, ndaj edhe titujt e kursit mbeten shqip, që gjuhët të mos përzihen. */
-export const COURSE_LANG = "sq" as Lang;
-
 export const MAIN = "inline-flex items-center justify-center min-h-13 px-6 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold transition-colors disabled:opacity-50";
 export const SIDE = "inline-flex items-center justify-center min-h-13 px-6 rounded-xl border border-gray-300 hover:bg-gray-50 font-bold text-gray-900 transition-colors";
 
 export const K = {
   sq: {
-    level: ["", "Fillestar", "I mesëm", "I avancuar"], module: "Moduli", lesson: "Mësimi", of: "nga", all: "Të gjitha modulet", only: "",
+    level: ["", "Fillestar", "I mesëm", "I avancuar"], module: "Moduli", lesson: "Mësimi", of: "nga", all: "Të gjitha modulet",
     goal: "Çfarë do të mësosh", how: "Si punon", wear: "Çfarë konsumohet dhe si kontrollohet", why: "Pse", sign: "Shenja", check: "Kontrolli",
     tools: "Veglat", safe: "Siguria", fix: "Riparimi hap pas hapi", kase: "Rast nga punishtja", think: "Mendoje vetë, pastaj hape përgjigjen.", show: "Shiko përgjigjen",
     task: "Detyra praktike", quiz: "Provo veten", yes: "Saktë!", no: "Jo.", done: "E mbarova mësimin", isDone: "Mësimi u krye", saving: "Po ruhet…", err: "Nuk u ruajt. Kontrollo internetin dhe provo përsëri.",
@@ -17,7 +12,7 @@ export const K = {
     note: "Material mësimor. Vlerat janë orientuese: para çdo riparimi përdor manualin e asaj makine. Punët te frenat, drejtimi, airbag-ët dhe tensioni i lartë kërkojnë mbikëqyrjen e një profesionisti.",
   },
   en: {
-    level: ["", "Beginner", "Intermediate", "Advanced"], module: "Module", lesson: "Lesson", of: "of", all: "All modules", only: "The lessons are in Albanian for now.",
+    level: ["", "Beginner", "Intermediate", "Advanced"], module: "Module", lesson: "Lesson", of: "of", all: "All modules",
     goal: "What you will learn", how: "How it works", wear: "What wears out and how to check it", why: "Why", sign: "Sign", check: "Check",
     tools: "Tools", safe: "Safety", fix: "Repair, step by step", kase: "A case from the workshop", think: "Think it through, then open the answer.", show: "See the answer",
     task: "Practical task", quiz: "Test yourself", yes: "Correct!", no: "No.", done: "I finished this lesson", isDone: "Lesson done", saving: "Saving…", err: "It was not saved. Check your connection and try again.",

@@ -1,12 +1,14 @@
 "use client";
 
+import { useLanguage } from "@/lib/lang";
 import { useState } from "react";
 import Link from "next/link";
 import { useProgress } from "@/lib/akademia/progress";
-import type { Lesson, Q } from "@/lib/akademia/kursi/types";
-import { COURSE_LANG, K, MAIN, SIDE } from "./kursi";
+import type { ModelLink } from "@/lib/akademia/kursi";
+import type { Both, Lesson, Q } from "@/lib/akademia/kursi/types";
+import { K, MAIN, SIDE } from "./kursi";
 
-type Props = { lesson: Lesson; module: { id: string; t: string; n: number; models: [string, string][] }; n: number; total: number; next: { id: string; t: string } | null };
+type Props = { lesson: Both<Lesson>; module: { id: string; t: Both<string>; n: number; models: ModelLink[] }; n: number; total: number; next: { id: string; t: Both<string> } | null };
 
 function Question({ q, yes, no }: { q: Q; yes: string; no: string }) {
   const [text, options, ok, why] = q;
@@ -22,9 +24,10 @@ function Question({ q, yes, no }: { q: Q; yes: string; no: string }) {
   );
 }
 
-export default function LessonView({ lesson: l, module: m, n, total, next }: Props) {
-  const lang = COURSE_LANG;
+export default function LessonView({ lesson, module: m, n, total, next }: Props) {
+  const { lang } = useLanguage();
   const t = K[lang];
+  const l = lesson[lang];
   const { progress, save, status } = useProgress();
   const [state, setState] = useState<"" | "saving" | "err">("");
   const isDone = progress.d.includes(l.id);
@@ -39,11 +42,10 @@ export default function LessonView({ lesson: l, module: m, n, total, next }: Pro
   return (
     <article className="max-w-2xl mx-auto px-4 sm:px-6 py-8 sm:py-12 grid gap-10 text-gray-900 [&_li]:leading-relaxed">
       <header>
-        <Link href={`/akademia/kursi/${m.id}`} className="inline-flex items-center min-h-11 font-semibold text-green-700">← {t.module} {m.n}: {m.t}</Link>
+        <Link href={`/akademia/kursi/${m.id}`} className="inline-flex items-center min-h-11 font-semibold text-green-700">← {t.module} {m.n}: {m.t[lang]}</Link>
         <p className="text-gray-600 text-[15px] mt-1">{t.lesson} {n} {t.of} {total} · {t.level[l.level]}</p>
         <h1 className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-tight mt-1 text-balance">{l.t}</h1>
         <p className="mt-3 text-lg text-gray-700 leading-relaxed"><strong>{t.goal}:</strong> {l.goal}</p>
-        {t.only && <p className="mt-3 text-sm text-gray-600">{t.only}</p>}
       </header>
 
       <section>
@@ -51,7 +53,7 @@ export default function LessonView({ lesson: l, module: m, n, total, next }: Pro
         <div className="grid gap-3 text-gray-700 leading-relaxed">{l.how.map((p) => <p key={p}>{p}</p>)}</div>
         {m.models.length > 0 && (
           <div className="mt-5 flex flex-wrap gap-2.5">
-            {m.models.map(([name, href]) => <Link key={href} href={href} prefetch={false} className={SIDE}>{name}</Link>)}
+            {m.models.map(({ name, href }) => <Link key={href} href={href} prefetch={false} className={SIDE}>{name[lang]}</Link>)}
           </div>
         )}
       </section>
@@ -105,14 +107,14 @@ export default function LessonView({ lesson: l, module: m, n, total, next }: Pro
 
       <section className="grid gap-6">
         <h2 className="text-2xl font-extrabold tracking-tight">{t.quiz}</h2>
-        {l.quiz.map((q) => <Question key={q[0]} q={q} yes={t.yes} no={t.no} />)}
+        {l.quiz.map((q, i) => <Question key={i} q={q} yes={t.yes} no={t.no} />)}
       </section>
 
       <footer className="grid gap-4 border-t border-gray-200 pt-6">
         <div className="flex flex-wrap gap-2.5">
           {isDone ? <p className="inline-flex items-center min-h-13 pr-3 font-bold text-green-700">✓ {t.isDone}</p>
             : <button className={MAIN} disabled={status !== "in" || state === "saving"} onClick={finish}>{state === "saving" ? t.saving : t.done}</button>}
-          <Link prefetch={false} className={isDone ? MAIN : SIDE} href={next ? `/akademia/kursi/${m.id}/${next.id}` : `/akademia/kursi/${m.id}/provim`}>{next ? `${t.next}: ${next.t}` : t.exam}</Link>
+          <Link prefetch={false} className={isDone ? MAIN : SIDE} href={next ? `/akademia/kursi/${m.id}/${next.id}` : `/akademia/kursi/${m.id}/provim`}>{next ? `${t.next}: ${next.t[lang]}` : t.exam}</Link>
         </div>
         <p aria-live="polite" className="text-red-700">{state === "err" && t.err}</p>
         <p className="text-sm text-gray-600 leading-relaxed">{t.note}</p>
