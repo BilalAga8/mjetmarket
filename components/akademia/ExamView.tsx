@@ -2,10 +2,9 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
 import { PASS, useProgress } from "@/lib/akademia/progress";
 import type { Q } from "@/lib/akademia/kursi/types";
-import { K, MAIN, SIDE } from "./kursi";
+import { COURSE_LANG, K, MAIN, SIDE } from "./kursi";
 
 const COUNT = 10;
 function shuffle<X>(list: X[]): X[] {
@@ -19,7 +18,7 @@ const deal = (pool: Q[]): Q[] => shuffle(pool).slice(0, COUNT).map(([text, optio
 });
 
 export default function ExamView({ id, title, pool, next, all }: { id: string; title: string; pool: Q[]; next: { id: string; t: string } | null; all: string[] }) {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const t = K[lang];
   const { save, progress } = useProgress();
   const [qs, setQs] = useState<Q[]>([]);

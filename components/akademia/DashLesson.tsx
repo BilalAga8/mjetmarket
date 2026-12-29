@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 import { DASH_CHECK, DASH_QUIZ, LIGHTS, T9, dashState, isLit, screenText } from "@/lib/akademia/kroskoti";
 import Quiz from "./Quiz";
@@ -26,7 +26,7 @@ function Icon({ k, className }: { k: Light; className: string }) {
 }
 
 export default function DashLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = { ...T[lang], ...T9[lang] };
 
   const [key, setKey] = useState<Key>("off");
@@ -113,6 +113,7 @@ export default function DashLesson() {
           </div>
 
           <div className="px-5 pt-1 pb-6 grid gap-3 content-center">
+            <ModelLangSwitch />
             <div aria-live="polite" className={`rounded-xl p-4 min-h-37 ${now.bad ? "bg-red-900" : now.warn ? "bg-amber-900" : "bg-gray-800"}`}>
               <h2 className="text-lg font-extrabold mb-1">{now[lang][0]}</h2>
               <p className="text-[15px] leading-relaxed text-gray-200">{now[lang][1]}</p>

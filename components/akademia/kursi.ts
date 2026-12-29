@@ -1,3 +1,8 @@
+import type { Lang } from "@/lib/lang";
+
+/** Mësimet janë vetëm shqip, ndaj edhe titujt e kursit mbeten shqip, që gjuhët të mos përzihen. */
+export const COURSE_LANG = "sq" as Lang;
+
 export const MAIN = "inline-flex items-center justify-center min-h-13 px-6 rounded-xl bg-green-700 hover:bg-green-800 text-white font-bold transition-colors disabled:opacity-50";
 export const SIDE = "inline-flex items-center justify-center min-h-13 px-6 rounded-xl border border-gray-300 hover:bg-gray-50 font-bold text-gray-900 transition-colors";
 

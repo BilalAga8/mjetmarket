@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { useLanguage } from "@/lib/lang";
+import { COURSE_LANG } from "./kursi";
 
 const GAP = 1000; // largësia mes ndalesave në vizatim
 const SKY = ["#f4b58a", "#9fd3e6", "#9fd3e6", "#b4d9e2", "#f0a566"];
@@ -67,7 +67,7 @@ function Tree({ x, s = 1 }: { x: number; s?: number }) {
 }
 
 export default function StoryIntro() {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const t = TEXT[lang];
   const [stop, setStop] = useState(0);
   const last = t.stops.length - 1;

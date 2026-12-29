@@ -1,13 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
 import { PASS, useProgress } from "@/lib/akademia/progress";
 import type { Outline } from "@/lib/akademia/kursi";
-import { K, SIDE } from "./kursi";
+import { COURSE_LANG, K, SIDE } from "./kursi";
 
 export default function ModuleView({ module: m, n, total, models }: { module: Outline; n: number; total: number; models: [string, string][] }) {
-  const { lang } = useLanguage();
+  const lang = COURSE_LANG;
   const t = K[lang];
   const { progress } = useProgress();
   const passed = (progress.p[m.id] ?? 0) >= PASS;

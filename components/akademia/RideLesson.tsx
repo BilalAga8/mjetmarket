@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { useLanguage } from "@/lib/lang";
+import ModelLangSwitch, { useModelLang } from "./ModelLang";
 import { T } from "@/lib/akademia/motori";
 import { RIDE_CHECK, RIDE_PARTS, RIDE_QUIZ, RIDE_STATES, T8, WEAR, WET_STOP, ribLoad, rideState } from "@/lib/akademia/amortizatoret";
 import Quiz from "./Quiz";
@@ -29,7 +29,7 @@ function Ribs({ load, gap, wet, wavy, dark }: { load: number[]; gap: number; wet
 }
 
 export default function RideLesson() {
-  const { lang } = useLanguage();
+  const { lang } = useModelLang();
   const t = { ...T[lang], ...T8[lang] };
   const other = lang === "sq" ? "en" : "sq";
 
@@ -109,6 +109,7 @@ export default function RideLesson() {
           </div>
 
           <div className="px-5 pt-1 pb-6 grid gap-3 content-center">
+            <ModelLangSwitch />
             <div aria-live="polite" className={`rounded-xl p-4 min-h-37 ${bad ? "bg-red-900" : "bg-gray-800"}`}>
               <h2 className="text-lg font-extrabold mb-1">{now[lang][0]}</h2>
               <p className="text-[15px] leading-relaxed text-gray-200">{now[lang][1]}</p>
