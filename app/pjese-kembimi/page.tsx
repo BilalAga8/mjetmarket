@@ -83,14 +83,17 @@ export default async function PjeseKembimiPage({ searchParams }: PageProps) {
     ],
   };
 
-  // JSON-LD: ItemList for products
-  const productJsonLd = products.length > 0 ? {
+  // JSON-LD: ItemList for products.
+  // Google kërkon "offers", "review" ose "aggregateRating" te çdo Product, prandaj
+  // produktet pa çmim nuk futen këtu. Sapo t'u vendoset çmimi, shtohen vetë.
+  const pricedProducts = products.filter((p) => p.price_from || p.price_to);
+  const productJsonLd = pricedProducts.length > 0 ? {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: category ? `${category} — MjetMarket` : "Pjesë Këmbimi — MjetMarket",
     url: `${BASE}/pjese-kembimi`,
-    numberOfItems: products.length,
-    itemListElement: products.slice(0, 20).map((p, i) => ({
+    numberOfItems: Math.min(pricedProducts.length, 20),
+    itemListElement: pricedProducts.slice(0, 20).map((p, i) => ({
       "@type": "ListItem",
       position: i + 1,
       item: {
@@ -98,14 +101,14 @@ export default async function PjeseKembimiPage({ searchParams }: PageProps) {
         name: p.name,
         description: `${p.category}${p.oem_code ? ` — Kodi OEM: ${p.oem_code}` : ""}`,
         brand: p.compatible_makes?.length ? { "@type": "Brand", name: p.compatible_makes[0] } : undefined,
-        offers: (p.price_from || p.price_to) ? {
+        offers: {
           "@type": "AggregateOffer",
-          lowPrice: p.price_from ?? p.price_to,
-          highPrice: p.price_to ?? p.price_from,
+          lowPrice: p.price_from || p.price_to,
+          highPrice: p.price_to || p.price_from,
           priceCurrency: p.currency ?? "EUR",
           offerCount: 1,
           availability: "https://schema.org/InStock",
-        } : undefined,
+        },
       },
     })),
   } : null;
